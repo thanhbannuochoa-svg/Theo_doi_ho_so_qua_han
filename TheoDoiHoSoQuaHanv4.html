@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Theo dõi hồ sơ quá hạn theo đơn vị, phòng tổ và công chức thuế Đồng Nai.">
+<title>Theo dõi hồ sơ quá hạn | Thuế Đồng Nai</title>
+<style>
+:root{color-scheme:light;--navy:#14293c;--ink:#142b3d;--muted:#536879;--line:#dce6eb;--page:#f2f6f8;--teal:#087c71;--teal-soft:#e4f3ef;--red:#b73448;--red-soft:#fbeaec;--white:#fff;--shadow:0 2px 4px #182e4010;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:var(--page)}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #299f91;outline-offset:2px}button,select{touch-action:manipulation}[hidden]{display:none!important}svg{width:18px;height:18px;display:block;flex-shrink:0}p{margin:0;line-height:1.55}h1,h2{margin:0;letter-spacing:-.025em}
+.sidebar{position:fixed;inset:0 auto 0 0;width:223px;background:var(--navy);color:#d7e4ee;display:flex;flex-direction:column;padding:27px 15px 15px}.brand{display:flex;align-items:center;gap:10px;padding:0 4px 30px}.brand-mark{height:40px;width:40px;border-radius:11px;display:grid;place-items:center;background:#166a66;color:#c9f9ed;border:1px solid #2b837b}.brand-mark svg{width:23px;height:23px}.brand strong{font-size:13px;letter-spacing:.07em;color:#fff;display:block;white-space:nowrap}.brand small{font-size:12px;color:#b4c7d6;display:block;margin-top:3px}.sidebar nav{display:grid;gap:6px}.nav-button{width:100%;display:flex;align-items:center;gap:11px;border:0;border-radius:8px;text-align:left;padding:12px 11px;background:transparent;color:inherit;font-size:14px;font-weight:600}.nav-button:hover{background:#234057}.nav-button.active{color:#d3fff2;background:#23514f;box-shadow:inset 3px 0 #61c9b7}.side-footer{margin-top:auto;padding-top:12px;border-top:1px solid #31485a}.side-footer button{font-size:13px}
+.workspace{margin-left:223px}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px}.location{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.location strong{color:var(--ink)}.location svg{width:15px;height:15px}
+main{max-width:1570px;padding:28px 30px 16px;margin:0 auto}.page-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:23px}.page-title h1{font-size:clamp(25px,3vw,35px);line-height:1.18}.page-title p{color:var(--muted);margin-top:7px;font-size:14px}
+.button{background:white;border:1px solid #cfdde4;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:9px 13px;color:var(--ink);white-space:nowrap;font-size:13px;font-weight:650;min-height:39px}.button:hover{background:#edf5f6}.button.primary{background:#08766d;border-color:#08766d;color:#fff;box-shadow:0 2px 3px #07574425}.button.primary:hover{background:#095f58}
+.panel{border:1px solid var(--line);background:#fff;border-radius:13px;box-shadow:var(--shadow);min-width:0}.filters{padding:15px 17px;display:grid;grid-template-columns:1fr 1fr 1.12fr 2.4fr;gap:14px}.filters label{display:grid;gap:6px;font-size:12px;font-weight:700}.filters select{background:#f9fbfc;color:var(--ink);border:1px solid #d6e1e7;border-radius:7px;min-height:39px;width:100%;padding:7px 9px;font-size:13px;font-weight:500}
+.source-line{margin:13px 0 15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.source-tag{display:inline-flex;align-items:center;gap:6px;background:#fff2d7;color:#775110;font-weight:700;padding:4px 9px;border-radius:999px}.source-tag.live{background:var(--teal-soft);color:#116159}.source-tag i,.legend i{width:8px;height:8px;border-radius:50%;display:inline-block;background:currentColor}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.card{padding:14px 15px;min-height:105px}.card-head{display:flex;gap:8px;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700}.card-icon{min-width:31px;height:31px;display:grid;place-items:center;border-radius:8px;background:var(--teal-soft);color:var(--teal)}.card-icon.alert{background:var(--red-soft);color:var(--red)}.card-icon svg{width:16px;height:16px}.value{display:block;font-size:28px;line-height:1.08;margin-top:4px;font-weight:750;font-variant-numeric:tabular-nums}.card small{display:block;color:var(--muted);margin-top:6px;font-size:11px}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(240px,1fr);gap:15px;align-items:stretch;margin-bottom:16px}.chart-panel,.ranking{padding:17px 17px 14px}.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}.panel-heading h2{font-size:18px}.panel-heading p{color:var(--muted);font-size:12px;margin-top:4px}.period-tag,.rank-icon{color:var(--teal);background:var(--teal-soft);border-radius:7px;padding:6px 9px;font-size:11px;white-space:nowrap;font-weight:700}
+.chart-head,.bar-row{display:grid;grid-template-columns:minmax(105px,1fr) minmax(70px,1.62fr) 42px;gap:9px;align-items:center}.chart-head{font-size:11px;color:var(--muted);padding:0 4px 7px}.chart-head span:last-child{text-align:right}.bar-row{width:100%;border:0;background:#fff;padding:6px 4px;text-align:left;color:var(--ink);min-height:29px;font-size:12px;border-radius:6px}.bar-row:hover,.rank-row:hover{background:#eff6f7}.bar-row.static{cursor:default}.bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track{height:10px;background:#eaf0f3;border-radius:3px;display:block;overflow:hidden}.fill{height:100%;display:block;border-radius:3px;background:#169a88}.bar-row.alert .fill{background:#d44c5e}.bar-amount{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}.bar-row.alert .bar-amount,.bar-row.alert .bar-label,.rank-row.alert .rank-name,.danger{color:var(--red)}.chart-list{max-height:385px;overflow:auto}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;border-top:1px solid #eaf0f2;margin-top:13px;padding-top:11px;font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}.legend i{flex-shrink:0;color:#169a88}.legend span+span i{color:#d44c5e}
+.ranking{display:flex;flex-direction:column}.rank-list{max-height:356px;overflow:auto}.rank-row{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 3px;border:0;border-bottom:1px solid #ebf0f3;background:#fff;color:var(--ink);font-size:12px}.rank-row.static{cursor:default}.ordinal{border-radius:6px;background:#eef3f6;color:#4e6475;text-align:center;padding:5px 1px;font-size:11px;font-weight:750}.rank-name{display:block;font-weight:650;overflow-wrap:anywhere}.rank-row small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.share{border-radius:6px;background:var(--teal-soft);padding:4px 6px;color:#116159;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.share.danger{background:var(--red-soft);color:var(--red)}.metric-note{display:flex;gap:7px;margin-top:auto;padding:10px 9px;background:#f1f6f8;border-radius:8px;color:var(--muted);font-size:11px}.metric-note svg{width:14px;height:14px;margin-top:2px}.ranking #rank{margin-bottom:12px}
+#drill{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:12px;color:var(--muted);flex-wrap:wrap}#drill button{min-height:30px;padding:4px 8px}.empty{color:var(--muted);text-align:center;font-size:13px;padding:30px 10px;line-height:1.55}.notice{background:#fff4db;border:1px solid #eed8aa;border-radius:8px;padding:10px 13px;margin-bottom:13px;font-size:12px;color:#714f15;line-height:1.55;overflow-wrap:anywhere}
+.records .panel-heading{padding:15px 17px 0}.search{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;color:var(--muted);min-width:0}.search input{min-width:0;width:164px;border:0;background:transparent;font-size:12px;color:var(--ink)}.search svg{width:15px;height:15px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;min-width:840px}th{background:#f0f5f7;color:#40596a;font-size:11px;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid #e8eef2}td:first-child{font-weight:650;white-space:nowrap}td:nth-last-child(-n+3){white-space:nowrap}.pagination{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:11px 13px;font-size:12px;color:var(--muted)}.pagination .button{min-height:31px;padding:4px 8px}footer{margin-top:15px;font-size:11px;color:var(--muted)}footer span{padding:0 4px}
+dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-radius:14px;padding:21px;color:var(--ink);box-shadow:0 20px 70px #08213840}dialog::backdrop{background:#0e253d9e}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dialog-head h2{font-size:21px}.dialog-head p,.file-format{font-size:13px;color:var(--muted);margin-top:6px}.icon-button{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}.folder-card{display:flex;gap:10px;align-items:center;background:var(--teal-soft);border-radius:9px;padding:12px;margin:14px 0;color:#125e55;overflow-wrap:anywhere}.folder-card small{display:block;font-size:12px;margin-top:2px}.dialog-buttons{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:15px}#settingsStatus{color:var(--muted);font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+.api-box{margin-top:12px;display:grid;gap:6px}.api-box label{font-size:12px;font-weight:700;color:var(--ink)}.api-row{display:flex;gap:7px}.api-row input{flex:1;min-width:0;border:1px solid #d6e1e7;border-radius:7px;padding:7px 10px;font-size:12px;background:#f9fbfc}
+.saved-box{margin-top:14px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#f9fbfc}.saved-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px}.saved-list{display:grid;gap:6px;max-height:156px;overflow:auto}.saved-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #e4edf1;border-radius:7px;padding:7px 9px;font-size:12px}.saved-meta{min-width:0}.saved-meta strong{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)}.badge-srv{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--teal-soft);color:var(--teal)}.badge-loc{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:#eef3f6;color:#4e6475}.saved-meta small{display:block;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.del-btn{border:1px solid #eed0d5;background:#fff;color:var(--red);border-radius:6px;width:26px;height:26px;display:grid;place-items:center;flex-shrink:0}.del-btn:hover{background:var(--red-soft)}.del-btn svg{width:14px;height:14px}.button.danger-outline{border-color:#e5bcc3;color:var(--red)}.button.danger-outline:hover{background:var(--red-soft)}.confirm-bar{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--red-soft);border:1px solid #ecc6cd;font-size:12px;color:#7f1d2d;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.confirm-actions{display:flex;gap:6px}
+@media(max-width:1050px){.sidebar{width:185px;padding-inline:10px}.workspace{margin-left:185px}main,.topbar{padding-inline:19px}.card{padding:11px}.analysis-grid{grid-template-columns:minmax(0,1.5fr) minmax(205px,1fr)}}
+@media(max-width:780px){.sidebar{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px}.workspace{margin:0}.brand{padding:0;margin-right:auto}.brand-mark{width:34px;height:34px}.sidebar nav{display:flex;gap:4px}.nav-button{padding:8px;font-size:12px;white-space:nowrap}.side-footer{display:none}.topbar{height:48px}.topbar .button{min-height:32px;padding:5px 8px}main{padding-top:18px}}
+@media(max-width:550px){main,.topbar{padding-inline:12px}.brand strong{font-size:11px}.brand small{font-size:10px}.sidebar .nav-button svg{width:14px;height:14px}.page-title{align-items:flex-start;flex-direction:column}.filters,.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.unit-field{grid-column:1/-1}.analysis-grid{grid-template-columns:minmax(0,1fr)}.records .panel-heading{flex-wrap:wrap}.card{min-height:92px}.period-tag{white-space:normal}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark" data-icon="building"></span><div><strong>THUẾ ĐỒNG NAI</strong><small>Quản lý hồ sơ TTHC</small></div></div>
+  <nav aria-label="Điều hướng">
+    <button id="overviewNav" class="nav-button active"><span data-icon="grid"></span>Tổng quan</button>
+    <button id="detailsNav" class="nav-button"><span data-icon="files"></span>Chi tiết hồ sơ</button>
+  </nav>
+  <div class="side-footer"><button id="settingsNav" class="nav-button"><span data-icon="settings"></span>Cài đặt nguồn dữ liệu</button></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div class="location"><span data-icon="building"></span><span>Quản lý hồ sơ TTHC</span><span data-icon="right"></span><strong id="locationView">Tổng quan</strong></div><button class="button" id="settingsTop"><span data-icon="settings"></span>Cài đặt</button></header>
+  <main>
+    <div class="page-title"><div><h1 id="pageTitle">Theo dõi hồ sơ quá hạn</h1><p id="pageSubtitle">Đánh giá theo cơ quan thuế, phòng / tổ và công chức xử lý.</p></div><button class="button primary" id="refresh"><span data-icon="refresh"></span>Làm mới dữ liệu</button></div>
+    <section class="filters panel" aria-label="Bộ lọc báo cáo">
+      <label>Năm<select id="year"></select></label>
+      <label>Loại kỳ<select id="kind"><option value="T">Tháng</option><option value="Q">Quý</option><option value="A">Tất cả</option></select></label>
+      <label>Kỳ báo cáo<select id="period"></select></label>
+      <label class="unit-field">Phạm vi đơn vị<select id="unit"></select></label>
+    </section>
+    <div class="source-line"><span id="sourceTag" class="source-tag"><i></i><span>Dữ liệu minh họa</span></span><span id="sourceText">Đang kiểm tra nguồn dữ liệu…</span></div>
+    <div id="warnings" class="notice" role="status" hidden></div>
+    <section id="overview">
+      <div class="cards" id="cards"></div>
+      <div class="analysis-grid">
+        <section class="panel chart-panel">
+          <div class="panel-heading"><div><h2 id="chartTitle">Hồ sơ quá hạn theo đơn vị</h2><p id="chartScope"></p></div><span class="period-tag" id="chartPeriod"></span></div>
+          <div id="drill" hidden></div>
+          <div id="chart"></div>
+          <div class="legend"><span><i></i>Nhóm hồ sơ</span><span><i></i>Nhóm chưa xác định có số hồ sơ cao nhất</span></div>
+        </section>
+        <section class="panel ranking">
+          <div class="panel-heading"><div><h2 id="rankTitle">Xếp hạng đơn vị</h2><p>Theo số hồ sơ quá hạn</p></div><span class="rank-icon" data-icon="rank"></span></div>
+          <div id="rank"></div>
+          <div class="metric-note"><span data-icon="info"></span><p>Tỉ lệ bằng số hồ sơ quá hạn của mỗi nhóm chia cho tổng số hồ sơ quá hạn ở cấp đang xem.</p></div>
+        </section>
+      </div>
+    </section>
+    <section class="panel records" id="recordsPanel">
+      <div class="panel-heading"><div><h2>Chi tiết hồ sơ quá hạn</h2><p id="recordCount"></p></div><label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Tìm hồ sơ" placeholder="Tìm mã hồ sơ, công chức…"></label></div>
+      <div class="table-scroll"><table><thead><tr><th>Mã giao dịch TTHC</th><th>CQT tiếp nhận</th><th>CQT xử lý</th><th>Phòng / tổ xử lý</th><th>Công chức</th><th>Hạn xử lý</th><th>Kết thúc xử lý</th><th>Trễ hạn</th></tr></thead><tbody id="records"></tbody></table></div>
+      <div id="pagination" class="pagination" hidden><button class="button" id="prev">Trước</button><span id="pageCounter"></span><button class="button" id="next">Sau</button></div>
+    </section>
+    <footer>Thuế Thành phố Đồng Nai <span>·</span> Theo dõi hồ sơ thủ tục hành chính</footer>
+  </main>
+</div>
+<dialog id="settings"><div class="dialog-head"><div><h2>Cài đặt nguồn dữ liệu</h2><p>Kết nối thư mục Google Drive qua Apps Script hoặc nạp thêm file Excel cục bộ.</p></div><form method="dialog"><button class="icon-button" aria-label="Đóng" data-icon="close"></button></form></div>
+  <div class="folder-card"><span data-icon="folder"></span><div><strong id="folderName">Nguồn dữ liệu Google Drive</strong><small id="folderHint">Tự động đọc toàn bộ file .xlsx trong thư mục Drive</small></div></div>
+  <div class="api-box">
+    <label for="apiUrlInput">URL Web App Google Apps Script</label>
+    <div class="api-row">
+      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycbw0lUuNBNX-6HQAO-EyH0sTd7DwWPKusxWmgkrOGNK7Rv8hm-V6e34oWzpQMjXFBVLjKw/exec">
+      <button type="button" id="saveApiBtn" class="button primary" style="min-height:34px;padding:5px 11px">Kết nối</button>
+    </div>
+  </div>
+  <div id="savedBox" class="saved-box" hidden>
+    <div class="saved-head"><span id="savedSummary">Danh sách kỳ dữ liệu (0 kỳ)</span><button type="button" id="clearAllBtn" class="button danger-outline" style="min-height:28px;padding:3px 8px;font-size:11px">Xóa dữ liệu cục bộ</button></div>
+    <div id="savedList" class="saved-list"></div>
+    <div id="confirmClearBar" class="confirm-bar" hidden>
+      <span>Xóa các kỳ đã nạp thủ công trên trình duyệt này?</span>
+      <div class="confirm-actions">
+        <button type="button" id="confirmClearYes" class="button primary" style="min-height:28px;padding:3px 9px;font-size:11px;background:#b73448;border-color:#b73448">Xác nhận xóa</button>
+        <button type="button" id="confirmClearNo" class="button" style="min-height:28px;padding:3px 9px;font-size:11px">Hủy</button>
+      </div>
+    </div>
+  </div>
+  <div id="settingsStatus" role="status"></div>
+  <div class="dialog-buttons">
+    <button type="button" id="demo" class="button">Xem dữ liệu minh họa</button>
+    <button type="button" id="filesButton" class="button"><span data-icon="filePlus"></span>Thêm file Excel</button>
+    <button type="button" id="folderButton" class="button primary"><span data-icon="folder"></span>Chọn thư mục</button>
+  </div>
+  <input id="folderInput" type="file" webkitdirectory multiple hidden>
+  <input id="filesInput" type="file" accept=".xlsx" multiple hidden>
+</dialog>
+
+<script type="module">
+const DEFAULT_DRIVE_API_URL = "";
+
+const tidy = value => String(value ?? "").trim().replace(/\s+/g, " ");
+const key = value => tidy(value).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("đ", "d");
+const identity = value => tidy(value).normalize("NFC").toLocaleLowerCase("vi");
+const units = ["Thuế Thành phố Đồng Nai", ...Array.from({length: 10}, (_, index) => `Thuế cơ sở ${index + 1} Thành phố Đồng Nai`)];
+const unitOrderMap = new Map(units.map((name, idx) => [key(name), idx]));
+const missingUnit = "Chưa xác định cơ quan";
+const missingTeam = "Chưa xác định phòng / tổ";
+const missingPerson = "Chưa xác định công chức";
+
+const unspecified = /^(?:(?:don vi|co quan(?: thue)?|cqt|phong ban|phong\s*\/\s*to|cong chuc|can bo) )?chua xac dinh(?: (?:don vi|co quan(?: thue)?|cqt|phong ban|phong\s*\/\s*to|cong chuc|can bo))?$/;
+function groupName(value, fallback) {
+  const name = tidy(value);
+  return !name || unspecified.test(key(name)) ? fallback : name;
+}
+
+function office(value) {
+  const name = tidy(value);
+  const normalized = key(name);
+  const number = Number(normalized.match(/\bthue co so\s*0?(10|[1-9])\b/)?.[1]);
+  if (number) return units[number];
+  if (/\bthue (?:thanh pho|tp\.?|tinh)\s+dong nai\b/.test(normalized)) return units[0];
+  return groupName(name, missingUnit);
+}
+
+function filePeriod(name) {
+  if (!/\.xlsx$/i.test(name) || name.startsWith("~$")) return null;
+  const match = name.match(/(?:^|[^a-z\d])(T(?:0?[1-9]|1[0-2])|Q0?[1-4])[\s_.-]*((?:19|20|21)\d{2})(?!\d)/i);
+  return match ? {kind: match[1][0].toUpperCase(), period: Number(match[1].slice(1)), year: Number(match[2])} : null;
+}
+
+const reportStorageKey = item => `${item.year}-${item.kind}-${String(item.period).padStart(2, "0")}`;
+
+function base64ToArrayBuffer(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes.buffer;
+}
+
+async function unzip(buffer) {
+  const view = new DataView(buffer);
+  const bytes = new Uint8Array(buffer);
+  const entries = new Map();
+  let end = bytes.length - 22;
+  while (end >= Math.max(0, bytes.length - 65557) && view.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < Math.max(0, bytes.length - 65557)) throw new Error("Tệp không phải định dạng Excel .xlsx hợp lệ.");
+  const count = view.getUint16(end + 10, true);
+  let offset = view.getUint32(end + 16, true);
+  for (let i = 0; i < count; i++) {
+    if (view.getUint32(offset, true) !== 0x02014b50) throw new Error("Cấu trúc tệp Excel không được hỗ trợ.");
+    const nameLength = view.getUint16(offset + 28, true);
+    const name = new TextDecoder().decode(bytes.subarray(offset + 46, offset + 46 + nameLength));
+    entries.set(name, {method:view.getUint16(offset + 10, true), size:view.getUint32(offset + 20, true), local:view.getUint32(offset + 42, true)});
+    offset += 46 + nameLength + view.getUint16(offset + 30, true) + view.getUint16(offset + 32, true);
+  }
+  async function read(name) {
+    const entry = entries.get(name);
+    if (!entry) return null;
+    const {local, method, size} = entry;
+    const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
+    const data = bytes.subarray(start, start + size);
+    if (method === 0) return new TextDecoder().decode(data);
+    if (method !== 8) throw new Error("Kiểu nén Excel không được hỗ trợ.");
+    const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).text();
+  }
+  return {entries, read};
+}
+
+const elements = (parent, tag) => Array.from(parent?.getElementsByTagNameNS("*", tag) ?? []);
+function xml(source) {
+  if (source === null) return null;
+  const parsed = new DOMParser().parseFromString(source, "application/xml");
+  if (elements(parsed, "parsererror").length) throw new Error("Không đọc được nội dung XML của tệp.");
+  return parsed;
+}
+function cellColumn(address) {
+  return [...(address?.match(/^[A-Z]+/)?.[0] ?? "")].reduce((index, char) => index * 26 + char.charCodeAt(0) - 64, 0) - 1;
+}
+function dateValue(value, date1904) {
+  const input = tidy(value);
+  if (!input) return null;
+  if (/^\d{4,6}(?:\.\d+)?$/.test(input)) {
+    const serial = Number(input);
+    const origin = date1904 ? Date.UTC(1904,0,1) : Date.UTC(1899,11,30);
+    const millis = origin + Math.round(serial * 86400) * 1000;
+    return date1904 || serial >= 61 ? millis : millis + 86400000;
+  }
+  const vn = input.match(/^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+  if (vn) {
+    const [, day, month, year, hour = 0, minute = 0, second = 0] = vn;
+    const millis = Date.UTC(+year,+month - 1,+day,+hour,+minute,+second);
+    const date = new Date(millis);
+    return date.getUTCDate() === +day && date.getUTCMonth() === +month - 1 && +hour < 24 && +minute < 60 && +second < 60 ? millis : null;
+  }
+  if (/^\d{4}-\d{2}-\d{2}(?:$|[ T])/.test(input)) {
+    const iso = input.replace(" ", "T");
+    const zoned = /(?:Z|[+-]\d\d:\d\d)$/i.test(iso);
+    const timestamp = Date.parse(iso.length <= 10 || zoned ? iso : iso + "Z");
+    return Number.isFinite(timestamp) ? timestamp + (zoned ? 7 * 3600000 : 0) : null;
+  }
+  return null;
+}
+
+const headers = {
+  id: ["ma giao dich tthc","ma ho so","ma ho so tthc"],
+  electronic: ["ma giao dich dien tu"],
+  received: ["cqt tiep nhan","co quan thue tiep nhan"],
+  handled: ["cqt xu ly","co quan thue xu ly"],
+  team: ["phong ban xu ly","phong to xu ly","phong / to xu ly","phong/to xu ly"],
+  person: ["can bo xu ly","cong chuc xu ly","ten can bo xu ly"],
+  due: ["han xu ly","han giai quyet"],
+  done: ["ngay ket thuc xu ly","ngay hoan thanh","ngay tra ket qua"],
+  status: ["trang thai"]
+};
+const readTexts = item => elements(item, "t").filter(node => node.parentNode.localName !== "rPh").map(node => node.textContent).join("");
+async function readWorkbook(buffer, now) {
+  const {read, entries} = await unzip(buffer);
+  const book = xml(await read("xl/workbook.xml"));
+  const date1904 = /^(1|true)$/i.test(elements(book, "workbookPr")[0]?.getAttribute("date1904") ?? "");
+  const shared = elements(xml(await read("xl/sharedStrings.xml")), "si").map(readTexts);
+  const rows = [];
+  let matched = false;
+  let missingDates = 0;
+  for (const path of entries.keys()) {
+    if (!/^xl\/worksheets\/[^/]+\.xml$/.test(path)) continue;
+    const sheet = xml(await read(path));
+    let indices;
+    for (const row of elements(sheet, "row")) {
+      const cells = [];
+      let position = 0;
+      for (const cell of elements(row, "c")) {
+        const column = cellColumn(cell.getAttribute("r"));
+        position = column >= 0 ? column : position;
+        const type = cell.getAttribute("t");
+        const value = elements(cell, "v")[0]?.textContent ?? "";
+        cells[position++] = tidy(type === "s" && value !== "" ? shared[Number(value)] : type === "inlineStr" ? readTexts(cell) : value);
+      }
+      if (!indices) {
+        const labels = cells.map(key);
+        const candidates = Object.fromEntries(Object.entries(headers).map(([name, aliases]) => [name, labels.findIndex(label => aliases.includes(label))]));
+        if ((candidates.id >= 0 || candidates.electronic >= 0) && candidates.received >= 0 && candidates.team >= 0 && candidates.person >= 0) {
+          indices = candidates;
+          matched = true;
+        }
+        continue;
+      }
+      const field = name => cells[indices[name]] ?? "";
+      const id = field("id");
+      const electronic = field("electronic");
+      if (!id && !electronic) continue;
+      const due = dateValue(field("due"), date1904);
+      const done = dateValue(field("done"), date1904);
+      const status = key(field("status"));
+      const complete = /da tra ket qua|da giai quyet|da hoan thanh|hoan thanh|da ket thuc|da tu choi|da huy/.test(status);
+      const end = done ?? (complete || field("done") ? null : now);
+      if (due === null || end === null) missingDates++;
+      if (due !== null && end !== null && end <= due) continue;
+      const receiving = field("received");
+      rows.push({
+        id: id || electronic, electronic, received: office(receiving),
+        handled: office(field("handled") || receiving), team: groupName(field("team"), missingTeam), person: groupName(field("person"), missingPerson),
+        due, done, late: due !== null && end !== null ? end - due : null, status: field("status")
+      });
+    }
+  }
+  if (!matched) throw new Error("Thiếu cột mã giao dịch, CQT tiếp nhận, phòng ban hoặc cán bộ xử lý.");
+  return {rows, missingDates};
+}
+
+function periodRows(sources, year, kind, period) {
+  const yearSources = sources.filter(source => source.year === year);
+  const months = yearSources.filter(source => source.kind === "T");
+  const quarters = yearSources.filter(source => source.kind === "Q");
+  const fallbackQuarters = [];
+  let files;
+  if (kind === "A") {
+    files = yearSources;
+  } else if (kind === "T") {
+    files = period === "A" ? months : months.filter(file => file.period === period);
+  } else {
+    const selectedQuarters = period === "A" ? [1, 2, 3, 4] : [period];
+    files = selectedQuarters.flatMap(quarter => {
+      const reports = quarters.filter(file => file.period === quarter);
+      if (reports.length) return reports;
+      const monthlyReports = months.filter(file => Math.ceil(file.period / 3) === quarter);
+      const coveredMonths = [...new Set(monthlyReports.map(file => file.period))].sort((a,b) => a-b);
+      if (coveredMonths.length) fallbackQuarters.push({quarter, months:coveredMonths});
+      return monthlyReports;
+    });
+  }
+  const endMonth = file => file.kind === "Q" ? file.period * 3 : file.period;
+  const latest = files.reduce((last, file) => !last || endMonth(file) > endMonth(last) ||
+    (endMonth(file) === endMonth(last) && file.kind === "Q") ? file : last, null);
+  const rows = new Map();
+  const score = row => (row.done !== null ? 8 : 0) + (row.late !== null ? 4 : 0) + (row.team !== missingTeam ? 2 : 0) + (row.person !== missingPerson ? 1 : 0);
+  for (const file of files) {
+    for (const row of file.rows) {
+      const id = key(row.id);
+      const previous = rows.get(id);
+      if (!previous || score(row) > score(previous) || (score(row) === score(previous) && (row.done ?? 0) > (previous.done ?? 0))) rows.set(id, row);
+    }
+  }
+  return {rows:[...rows.values()].sort((a,b) => (b.late ?? -1) - (a.late ?? -1) || a.id.localeCompare(b.id)), files, latest, fallbackQuarters};
+}
+
+function groupRows(rows, field) {
+  const missing = {received:missingUnit, team:missingTeam, person:missingPerson}[field];
+  const groups = new Map();
+  for (const row of rows) {
+    const name = row[field];
+    const id = field === "received" ? key(name) : identity(name);
+    const group = groups.get(id) ?? {id, name, count:0};
+    group.count++;
+    groups.set(id, group);
+  }
+  const ranked = [...groups.values()].sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, "vi", {numeric:true}));
+  const highestCount = ranked[0]?.count;
+  return ranked.map(group => ({
+    ...group,
+    share:group.count / rows.length,
+    alert:group.name === missing && group.count === highestCount
+  }));
+}
+
+function sortChartGroups(groups, field) {
+  if (field !== "received") return groups;
+  return groups.slice().sort((a, b) => {
+    const idxA = unitOrderMap.has(a.id) ? unitOrderMap.get(a.id) : (a.name === missingUnit ? 999 : 500);
+    const idxB = unitOrderMap.has(b.id) ? unitOrderMap.get(b.id) : (b.name === missingUnit ? 999 : 500);
+    if (idxA !== idxB) return idxA - idxB;
+    return b.count - a.count || a.name.localeCompare(b.name, "vi", {numeric:true});
+  });
+}
+
+const icons = {
+  building:'<path d="m3 9 9-5 9 5M4 10h16M6 10v8m4-8v8m4-8v8m4-8v8M3 19h18"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  files:'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0v6h5M8 13h6m-6 4h6"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3-.8 2.5-2 .9-2.4-1-2 3.4 1.8 1.8v2.8l-1.8 1.8 2 3.4 2.4-1 2 .9.8 2.5h4l.8-2.5 2-.9 2.4 1 2-3.4-1.8-1.8v-2.8l1.8-1.8-2-3.4-2.4 1-2-.9L14 3z"/>',
+  refresh:'<path d="M20 7v5h-5M4 17v-5h5m-4-1a7 7 0 0 1 12-5l3 4M4 14l3 4a7 7 0 0 0 12-5"/>',
+  right:'<path d="m9 6 6 6-6 6"/>',
+  rank:'<path d="M3 20h18M5 16v-4h3v4m3 0V7h3v9m3 0v-6h3v6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+  search:'<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+  filePlus:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M9 14h6m-3-3v6"/>',
+  trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14Z"/>'
+};
+const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || ""}</svg>`;
+const $ = id => document.getElementById(id);
+
+const int = new Intl.NumberFormat("vi-VN");
+const pct = new Intl.NumberFormat("vi-VN", {style:"percent", maximumFractionDigits:1});
+const date = new Intl.DateTimeFormat("vi-VN", {year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", timeZone:"UTC", hourCycle:"h23"});
+const timeOffset = 7 * 3600000;
+const showDate = stamp => stamp === null || stamp === undefined ? "—" : date.format(stamp);
+const esc = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+const pageSize = 10;
+const scopeAll = "Toàn bộ Thuế Thành phố Đồng Nai";
+const state = {sources:[], driveReports:[], localReports:[], apiUrl:DEFAULT_DRIVE_API_URL, demo:true, driveActive:false, folder:null, handle:null, fallbackFiles:[], year:2026, kind:"T", period:10, unit:"", team:"", person:"", page:0, view:"overview", failures:[]};
+
+function sampleFiles() {
+  const counts = [52,12,8,6,5,4,3,2,2,1,1];
+  const teams = ["Tổ Nghiệp vụ, dự toán, pháp chế", "Tổ Quản lý các khoản thu khác", "Tổ Quản lý, hỗ trợ doanh nghiệp"];
+  const rows = counts.flatMap((count, unitIndex) => Array.from({length:count}, (_, rowIndex) => {
+    const day = 6 + (rowIndex % 20);
+    const due = Date.UTC(2026,9,day,17);
+    const late = (rowIndex % 5 + 1) * 86400000 + 7200000;
+    return {id:`MH-${unitIndex + 1}-${String(rowIndex + 1).padStart(3,"0")}`, received:units[unitIndex], handled:units[unitIndex], team:teams[rowIndex % (rowIndex < count * .6 ? 1 : 3)], person:`Công chức minh họa ${rowIndex % (rowIndex < count * .65 ? 1 : 4) + 1}`, due, done:due + late, late, status:"Đã trả kết quả"};
+  }));
+  return [{key:"2026-T-10", name:"Dữ liệu minh họa", year:2026, kind:"T", period:10, rows, missingDates:0}];
+}
+state.sources = sampleFiles();
+
+const sortReportsDesc = list => list.slice().sort((a, b) =>
+  b.year - a.year ||
+  (b.kind === "Q" ? b.period * 3 : b.period) - (a.kind === "Q" ? a.period * 3 : a.period) ||
+  (a.kind === "T" ? -1 : 1)
+);
+
+function mergeDriveAndLocal(driveList, localList) {
+  const merged = new Map();
+  for (const item of driveList) merged.set(item.key, {...item, origin: "drive"});
+  for (const item of localList) merged.set(item.key, {...item, origin: "local"});
+  return sortReportsDesc([...merged.values()]);
+}
+
+const yearOptions = () => {
+  const currentYear = new Date(Date.now() + timeOffset).getUTCFullYear();
+  const years = [...new Set([currentYear, state.year, ...state.sources.map(file => file.year)])].sort((a,b) => b-a);
+  $("year").replaceChildren(...years.map(year => new Option(year, year)));
+  $("year").value = state.year;
+};
+const setPeriodOptions = () => {
+  const kindText = state.kind === "T" ? "Tháng" : "Quý";
+  const limit = state.kind === "T" ? 12 : state.kind === "Q" ? 4 : 0;
+  $("period").replaceChildren(new Option("Tất cả", "A"), ...Array.from({length:limit}, (_, i) => new Option(`${kindText} ${i + 1}`, i + 1)));
+  $("period").value = state.period;
+};
+function clearDrill() {
+  state.team = "";
+  state.person = "";
+  state.page = 0;
+}
+function switchView(view) {
+  state.view = view;
+  $("overview").hidden = view !== "overview";
+  $("overviewNav").classList.toggle("active", view === "overview");
+  $("detailsNav").classList.toggle("active", view === "detail");
+  $("overviewNav").toggleAttribute("aria-current", view === "overview");
+  $("detailsNav").toggleAttribute("aria-current", view === "detail");
+  $("locationView").textContent = view === "overview" ? "Tổng quan" : "Chi tiết hồ sơ";
+  $("pageTitle").textContent = view === "overview" ? "Theo dõi hồ sơ quá hạn" : "Chi tiết hồ sơ quá hạn";
+  $("pageSubtitle").textContent = view === "overview" ? "Đánh giá theo cơ quan thuế, phòng / tổ và công chức xử lý." : "Tra cứu hồ sơ theo bộ lọc và cấp đang xem.";
+}
+function chooseGroup(id, groups, field) {
+  const group = groups.find(item => item.id === id);
+  if (!group) return;
+  if (field === "received") {
+    clearDrill();
+    state.unit = Array.from($("unit").options).find(option => key(option.value) === group.id)?.value ?? group.name;
+  } else if (field === "team") {
+    state.team = group.id;
+    state.person = "";
+  } else {
+    state.person = group.id;
+  }
+  state.page = 0;
+  render();
+}
+function showDelay(ms) {
+  if (ms === null || ms === undefined) return "—";
+  const minutes = Math.floor(ms / 60000);
+  const days = Math.floor(minutes / 1440);
+  const hours = Math.floor(minutes % 1440 / 60);
+  if (days) return `${days} ngày${hours ? ` ${hours} giờ` : ""}`;
+  if (hours) return `${hours} giờ${minutes % 60 ? ` ${minutes % 60} phút` : ""}`;
+  return minutes ? `${minutes} phút` : "< 1 phút";
+}
+
+function render() {
+  yearOptions();
+  setPeriodOptions();
+  const result = periodRows(state.sources, state.year, state.kind, state.period);
+  const officialKeys = new Set(units.map(key));
+  const otherUnits = new Map();
+  for (const row of result.rows) {
+    for (const name of [row.received, row.handled]) if (!officialKeys.has(key(name))) otherUnits.set(key(name), name);
+  }
+  state.unit = [...units, ...otherUnits.values()].find(name => key(name) === key(state.unit)) ?? "";
+  $("unit").replaceChildren(new Option(scopeAll, ""), ...[...units, ...otherUnits.values()].map(name => new Option(name, name)));
+  $("unit").value = state.unit;
+  const isCumulative = state.period === "A";
+  const latest = result.latest;
+  const cutoff = latest ? ` · đến ${latest.kind === "T" ? "tháng" : "quý"} ${latest.period}` : "";
+  const periodLabel = isCumulative ? `Lũy kế ${state.year}${cutoff}` : `${state.kind === "T" ? "Tháng" : "Quý"} ${state.period}/${state.year}`;
+  const unitRows = state.unit ? result.rows.filter(row => key(row.handled) === key(state.unit)) : result.rows;
+  const teamGroups = groupRows(unitRows, "team");
+  const team = state.unit ? teamGroups.find(item => item.id === state.team) : null;
+  const filtered = team ? unitRows.filter(row => identity(row.team) === team.id) : unitRows;
+  const field = team ? "person" : state.unit ? "team" : "received";
+  const groups = groupRows(filtered, field);
+  const chartGroups = sortChartGroups(groups, field);
+  const person = team ? groups.find(item => item.id === state.person) : null;
+  const labels = {received:"đơn vị", team:"phòng / tổ", person:"công chức"};
+  const label = labels[field];
+  const scope = person?.name ?? team?.name ?? state.unit;
+  const recordRows = person ? filtered.filter(row => identity(row.person) === person.id) : filtered;
+  const highest = groups.find(group => group.alert) ?? groups[0];
+  const stats = [
+    ["Hồ sơ quá hạn", int.format(filtered.length), "Trong phạm vi đang xem", "files"],
+    ["Tỉ lệ cao nhất", highest ? pct.format(highest.share) : "—", highest?.name ?? "Chưa có hồ sơ", "rank", highest?.alert]
+  ];
+  $("cards").innerHTML = stats.map(([title, value, sub, symbol, alert]) => `<article class="panel card"><div class="card-head"><span>${title}</span><span class="card-icon ${alert ? "alert" : ""}">${icon(symbol)}</span></div><strong class="value ${alert ? "danger" : ""}">${value}</strong><small>${esc(sub)}</small></article>`).join("");
+  $("chartTitle").textContent = `Hồ sơ quá hạn theo ${label}`;
+  $("chartScope").textContent = team ? `${state.unit} · ${team.name}` : state.unit ? `${state.unit} · Theo CQT xử lý` : `${scopeAll} · Theo CQT tiếp nhận`;
+  $("chartPeriod").textContent = periodLabel;
+  $("rankTitle").textContent = `Xếp hạng ${label}`;
+  const empty = result.files.length ? "Không có hồ sơ quá hạn trong phạm vi này." : "Chưa có file dữ liệu cho kỳ đã chọn.";
+  const max = groups[0]?.count ?? 1;
+  $("chart").innerHTML = chartGroups.length ? `<div class="chart-head"><span>${field === "received" ? "Đơn vị" : field === "team" ? "Phòng / tổ" : "Công chức"}</span><span></span><span>Hồ sơ</span></div><div class="chart-list">${chartGroups.map(group => `<button type="button" class="bar-row ${group.alert ? "alert" : ""}" data-group="${esc(group.id)}" aria-label="${esc(group.name)}, ${group.count} hồ sơ, tỉ lệ ${pct.format(group.share)}" title="${esc(group.name)} · ${int.format(group.count)} hồ sơ · ${pct.format(group.share)}"><span class="bar-label">${esc(field === "received" ? group.name.replace(/ Thành phố Đồng Nai$/, "").replace(/^Thuế$/, "Thuế Thành phố Đồng Nai") : group.name)}</span><span class="track"><span class="fill" style="width:${100 * group.count / max}%"></span></span><span class="bar-amount">${int.format(group.count)}</span></button>`).join("")}</div>` : `<p class="empty">${empty}</p>`;
+  $("rank").innerHTML = groups.length ? `<div class="rank-list">${groups.map((group, index) => `<button type="button" class="rank-row ${group.alert ? "alert" : ""}" data-group="${esc(group.id)}"><span class="ordinal">${index + 1}</span><span><span class="rank-name">${esc(group.name)}</span><small>${int.format(group.count)} hồ sơ</small></span><span class="share ${group.alert ? "danger" : ""}">${pct.format(group.share)}</span></button>`).join("")}</div>` : "";
+  for (const button of document.querySelectorAll("[data-group]")) button.onclick = () => chooseGroup(button.dataset.group, groups, field);
+  $("drill").hidden = !state.unit;
+  $("drill").innerHTML = state.unit ? `<button class="button" data-level="all">Toàn bộ</button>${team ? '<button class="button" data-level="unit">Phòng / tổ</button>' : ""}${person ? '<button class="button" data-level="team">Bỏ lọc công chức</button>' : ""}<span>${esc(person?.name ?? team?.name ?? "")}</span>` : "";
+  for (const button of $("drill").querySelectorAll("button")) button.onclick = () => {
+    if (button.dataset.level === "all") state.unit = "";
+    if (button.dataset.level !== "team") state.team = "";
+    state.person = "";
+    state.page = 0;
+    render();
+  };
+  const tag = $("sourceTag");
+  tag.classList.toggle("live", !state.demo);
+  tag.lastElementChild.textContent = state.demo ? "Dữ liệu minh họa" : (state.driveActive ? "Google Drive" : "Dữ liệu Excel đã lưu");
+  const totalCombined = mergeDriveAndLocal(state.driveReports, state.localReports).length;
+  const sourceText = state.demo
+    ? (totalCombined ? `Đang xem thử dữ liệu minh họa (Có sẵn ${totalCombined} kỳ dữ liệu).` : "Dán URL Google Apps Script trong Cài đặt hoặc chọn file Excel.")
+    : `${state.driveActive ? "Google Drive" : (state.folder || "Kho trình duyệt")} · Tổng ${state.sources.length} kỳ (${result.files.length} file khớp kỳ đang chọn)`;
+  const fromMonths = result.fallbackQuarters.flatMap(quarter => quarter.months);
+  const fallback = !state.demo && fromMonths.length ? ` · Dùng báo cáo tháng ${fromMonths.join(", ")} cho quý chưa có file riêng` : "";
+  $("sourceText").textContent = sourceText + fallback;
+  const messages = [];
+  const partialQuarters = result.fallbackQuarters.filter(quarter => quarter.months.length < 3);
+  if (!state.demo && partialQuarters.length) messages.push(`Chưa đủ ba tháng cho ${partialQuarters.map(item => `quý ${item.quarter}`).join(", ")}.`);
+  if (!state.demo && result.files.some(file => file.missingDates)) messages.push("Các dòng thiếu ngày hợp lệ được tính theo danh sách quá hạn của file nguồn. Cột Trễ hạn để trống khi thiếu ngày để đối chiếu.");
+  if (!state.demo && state.failures.length) messages.push(...state.failures);
+  $("warnings").textContent = messages.join(" ");
+  $("warnings").hidden = !messages.length;
+  renderTable(recordRows, scope);
+}
+
+function renderTable(recordRows, scope) {
+  const term = key($("search").value);
+  const rows = term ? recordRows.filter(row => [row.id,row.electronic,row.received,row.handled,row.team,row.person].some(value => key(value).includes(term))) : recordRows;
+  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+  state.page = Math.min(state.page, pages - 1);
+  $("recordCount").textContent = `${int.format(rows.length)} hồ sơ${scope ? ` · ${scope}` : ""}`;
+  $("records").innerHTML = rows.length ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize).map(row => `<tr><td>${esc(row.id)}</td><td>${esc(row.received)}</td><td>${esc(row.handled)}</td><td>${esc(row.team)}</td><td>${esc(row.person)}</td><td>${showDate(row.due)}</td><td>${showDate(row.done)}</td><td class="danger">${esc(showDelay(row.late))}</td></tr>`).join("") : '<tr><td class="empty" colspan="8">Không có hồ sơ phù hợp.</td></tr>';
+  $("pagination").hidden = pages <= 1;
+  $("pageCounter").textContent = `Trang ${state.page + 1}/${pages}`;
+  $("prev").disabled = !state.page;
+  $("next").disabled = state.page + 1 >= pages;
+}
+
+const LS_REPORTS_KEY = "tdn_hsqh_reports_v2";
+const LS_META_KEY = "tdn_hsqh_meta_v2";
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === "undefined") return reject(new Error("No IndexedDB"));
+    const request = indexedDB.open("ho-so-qua-han", 2);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("settings")) db.createObjectStore("settings");
+      if (!db.objectStoreNames.contains("reports")) db.createObjectStore("reports", {keyPath: "key"});
+    };
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => resolve(request.result);
+  });
+}
+
+async function dbTx(storeName, mode, action) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, mode);
+    const req = action(tx.objectStore(storeName));
+    tx.oncomplete = () => { db.close(); resolve(req?.result); };
+    tx.onabort = () => { db.close(); reject(tx.error); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+
+async function getAllLocalReports() {
+  try {
+    const rows = await dbTx("reports", "readonly", store => store.getAll());
+    if (Array.isArray(rows) && rows.length) return sortReportsDesc(rows);
+  } catch {}
+  try {
+    const raw = localStorage.getItem(LS_REPORTS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return sortReportsDesc(parsed);
+    }
+  } catch {}
+  return [];
+}
+
+async function saveLocalReports(newReports) {
+  let savedOk = false;
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("reports", "readwrite");
+      const store = tx.objectStore("reports");
+      for (const report of newReports) store.put(report);
+      tx.oncomplete = () => { db.close(); savedOk = true; resolve(); };
+      tx.onabort = () => { db.close(); reject(tx.error); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
+    });
+  } catch {}
+  try {
+    const current = await getAllLocalReports();
+    const map = new Map(current.map(item => [item.key, item]));
+    for (const report of newReports) map.set(report.key, report);
+    localStorage.setItem(LS_REPORTS_KEY, JSON.stringify([...map.values()]));
+    savedOk = true;
+  } catch {}
+  if (!savedOk) throw new Error("Trình duyệt không cho phép lưu dữ liệu cục bộ.");
+}
+
+async function deleteLocalReport(reportKey) {
+  try { await dbTx("reports", "readwrite", store => store.delete(reportKey)); } catch {}
+  try {
+    const raw = localStorage.getItem(LS_REPORTS_KEY);
+    if (raw) {
+      const filtered = JSON.parse(raw).filter(item => item.key !== reportKey);
+      localStorage.setItem(LS_REPORTS_KEY, JSON.stringify(filtered));
+    }
+  } catch {}
+}
+
+async function clearAllLocalReports() {
+  try { await dbTx("reports", "readwrite", store => store.clear()); } catch {}
+  try {
+    localStorage.removeItem(LS_REPORTS_KEY);
+  } catch {}
+}
+
+async function saveMeta(patch) {
+  let current = {};
+  try {
+    const raw = localStorage.getItem(LS_META_KEY);
+    if (raw) current = JSON.parse(raw);
+  } catch {}
+  const next = {...current, ...patch};
+  try { localStorage.setItem(LS_META_KEY, JSON.stringify(next)); } catch {}
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("settings", "readwrite");
+      const store = tx.objectStore("settings");
+      if (patch.folderName !== undefined) store.put(patch.folderName, "folderName");
+      if (patch.apiUrl !== undefined) store.put(patch.apiUrl, "apiUrl");
+      if (patch.handle) store.put(patch.handle, "folder");
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onabort = () => { db.close(); reject(tx.error); };
+    });
+  } catch {}
+}
+
+async function getMeta() {
+  let meta = {folderName: null, apiUrl: DEFAULT_DRIVE_API_URL, handle: null};
+  try {
+    const raw = localStorage.getItem(LS_META_KEY);
+    if (raw) Object.assign(meta, JSON.parse(raw));
+  } catch {}
+  try {
+    const folderName = await dbTx("settings", "readonly", store => store.get("folderName"));
+    const apiUrl = await dbTx("settings", "readonly", store => store.get("apiUrl"));
+    const handle = await dbTx("settings", "readonly", store => store.get("folder"));
+    if (folderName) meta.folderName = folderName;
+    if (apiUrl) meta.apiUrl = apiUrl;
+    if (handle) meta.handle = handle;
+  } catch {}
+  if (!meta.apiUrl && DEFAULT_DRIVE_API_URL) meta.apiUrl = DEFAULT_DRIVE_API_URL;
+  return meta;
+}
+
+function loadJsonp(url) {
+  return new Promise((resolve, reject) => {
+    const cbName = "__tdn_cb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const script = document.createElement("script");
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error("Quá thời gian phản hồi từ Google Drive (Timeout)."));
+    }, 25000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      script.remove();
+    }
+
+    window[cbName] = data => {
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("Không tải được dữ liệu (Kiểm tra quyền 'Bất kỳ ai' trên Apps Script)."));
+    };
+
+    const sep = url.includes("?") ? "&" : "?";
+    script.src = `${url}${sep}callback=${cbName}&t=${Date.now()}`;
+    document.head.appendChild(script);
+  });
+}
+
+async function fetchDriveReports(apiUrl) {
+  const cleanUrl = tidy(apiUrl);
+  if (!cleanUrl) return {reports: [], failures: [], available: false};
+  try {
+    const payload = await loadJsonp(cleanUrl);
+    const list = Array.isArray(payload?.files) ? payload.files : [];
+    const now = Date.now() + timeOffset;
+    const reports = [];
+    const failures = [];
+    for (const entry of list) {
+      const fileName = tidy(entry.name);
+      const meta = filePeriod(fileName);
+      if (!meta || !entry.base64) continue;
+      try {
+        const buffer = base64ToArrayBuffer(entry.base64);
+        const data = await readWorkbook(buffer, now);
+        reports.push({
+          key: reportStorageKey(meta),
+          ...meta,
+          ...data,
+          name: fileName,
+          savedAt: entry.updated || now,
+          origin: "drive"
+        });
+      } catch (err) {
+        failures.push(`Lỗi đọc ${fileName} từ Drive (${err.message}).`);
+      }
+    }
+    return {reports: sortReportsDesc(reports), failures, available: true};
+  } catch (err) {
+    return {reports: [], failures: [err.message], available: false};
+  }
+}
+
+function renderSavedReportsList() {
+  const combined = mergeDriveAndLocal(state.driveReports, state.localReports);
+  $("savedBox").hidden = combined.length === 0;
+  $("confirmClearBar").hidden = true;
+  $("clearAllBtn").hidden = state.localReports.length === 0;
+  if (!combined.length) return;
+  const totalRows = combined.reduce((sum, item) => sum + (item.rows?.length ?? 0), 0);
+  $("savedSummary").textContent = `Danh sách kỳ dữ liệu (${combined.length} kỳ · ${int.format(totalRows)} hồ sơ quá hạn)`;
+  $("savedList").innerHTML = combined.map(item => {
+    const periodName = `${item.kind === "T" ? "Tháng" : "Quý"} ${item.period}/${item.year}`;
+    const isDrive = item.origin === "drive";
+    const badge = isDrive ? '<span class="badge-srv">Google Drive</span>' : '<span class="badge-loc">Trình duyệt</span>';
+    const savedAt = item.savedAt ? ` · Cập nhật ${showDate(item.savedAt)}` : "";
+    const delBtn = isDrive ? "" : `<button type="button" class="del-btn" data-del-key="${esc(item.key)}" title="Xóa kỳ ${esc(periodName)}" aria-label="Xóa kỳ ${esc(periodName)}">${icon("trash")}</button>`;
+    return `<div class="saved-item">
+      <div class="saved-meta">
+        <strong>${esc(periodName)} · ${int.format(item.rows?.length ?? 0)} hồ sơ ${badge}</strong>
+        <small title="${esc(item.name)}">${esc(item.name)}${esc(savedAt)}</small>
+      </div>
+      ${delBtn}
+    </div>`;
+  }).join("");
+  for (const btn of $("savedList").querySelectorAll("[data-del-key]")) {
+    btn.onclick = async () => {
+      const targetKey = btn.dataset.delKey;
+      await deleteLocalReport(targetKey);
+      state.localReports = await getAllLocalReports();
+      const merged = mergeDriveAndLocal(state.driveReports, state.localReports);
+      if (merged.length) {
+        state.sources = merged;
+        state.demo = false;
+      } else {
+        state.sources = sampleFiles();
+        state.demo = true;
+        state.folder = null;
+        state.handle = null;
+      }
+      reflectFolder();
+      render();
+    };
+  }
+}
+
+function reflectFolder() {
+  const combinedCount = mergeDriveAndLocal(state.driveReports, state.localReports).length;
+  $("apiUrlInput").value = state.apiUrl || "";
+  $("folderName").textContent = state.driveActive
+    ? `Google Drive · ${state.driveReports.length} kỳ tự động đồng bộ`
+    : (state.folder ?? state.handle?.name ?? (combinedCount ? "Kho dữ liệu trình duyệt" : "Chưa kết nối Google Drive"));
+  $("folderHint").textContent = combinedCount
+    ? `Tổng ${combinedCount} kỳ khả dụng (${state.driveReports.length} kỳ từ Drive, ${state.localReports.length} kỳ lưu trình duyệt)`
+    : "Dán URL Web App Google Apps Script ở dưới để tự động đọc file từ Drive";
+  $("demo").textContent = state.demo && combinedCount ? "Quay lại dữ liệu thực tế" : "Xem dữ liệu minh họa";
+  renderSavedReportsList();
+}
+
+let loading = false;
+function busy(active) {
+  loading = active;
+  for (const id of ["refresh", "folderButton", "filesButton", "demo", "saveApiBtn"]) {
+    if ($(id)) $(id).disabled = active;
+  }
+  $("refresh").lastChild.textContent = active ? "Đang đồng bộ…" : "Làm mới dữ liệu";
+  if (active) $("settingsStatus").textContent = "Đang tải và xử lý dữ liệu từ Google Drive…";
+}
+
+async function scanHandle(handle) {
+  const files = [];
+  for await (const entry of handle.values()) {
+    if (entry.kind === "file" && filePeriod(entry.name)) files.push(await entry.getFile());
+  }
+  return files;
+}
+
+async function loadFiles(files, sourceLabel, pickLatest) {
+  const parsedBatch = new Map();
+  const failures = [];
+  const now = Date.now() + timeOffset;
+  const recognized = Array.from(files).filter(file => filePeriod(file.name)).sort((a,b) => a.name.localeCompare(b.name, "vi"));
+  for (const file of recognized) {
+    try {
+      const meta = filePeriod(file.name);
+      const data = await readWorkbook(await file.arrayBuffer(), now);
+      const item = {
+        key: reportStorageKey(meta),
+        ...meta,
+        ...data,
+        name: file.name,
+        savedAt: now,
+        origin: "local"
+      };
+      parsedBatch.set(item.key, item);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "Lỗi đọc tệp.";
+      failures.push(`Không đọc được ${file.name} (${detail})`);
+    }
+  }
+  if (!recognized.length) failures.push("Chưa có file báo cáo .xlsx mang ký hiệu kỳ và năm, ví dụ T10-2026.xlsx.");
+
+  const newReports = [...parsedBatch.values()];
+  if (newReports.length) {
+    await saveLocalReports(newReports);
+    if (sourceLabel) {
+      state.folder = sourceLabel;
+      await saveMeta({folderName: sourceLabel});
+    }
+  }
+
+  state.localReports = await getAllLocalReports();
+  const combined = mergeDriveAndLocal(state.driveReports, state.localReports);
+  state.failures = failures;
+
+  if (combined.length) {
+    state.sources = combined;
+    state.demo = false;
+    if (pickLatest) {
+      const target = newReports.length ? sortReportsDesc(newReports)[0] : combined[0];
+      state.year = target.year;
+      if (state.period !== "A") {
+        state.kind = target.kind;
+        $("kind").value = target.kind;
+        state.period = target.period;
+      }
+      state.unit = "";
+      clearDrill();
+      $("search").value = "";
+    }
+  } else {
+    state.sources = sampleFiles();
+    state.demo = true;
+  }
+
+  $("settingsStatus").textContent = failures.length
+    ? failures.join(" ")
+    : `Đã nạp ${newReports.length} kỳ báo cáo (Tổng cộng ${combined.length} kỳ khả dụng).`;
+  reflectFolder();
+  render();
+}
+
+async function useHandle(handle, {remember = false, pickLatest = false, requestPermission = false} = {}) {
+  if (loading) return;
+  busy(true);
+  try {
+    const permission = requestPermission ? await handle.requestPermission({mode:"read"}) : await handle.queryPermission({mode:"read"});
+    if (permission !== "granted") {
+      $("settingsStatus").textContent = "Hãy cấp quyền đọc thư mục hoặc chọn lại thư mục / file Excel.";
+      if (requestPermission && !$("settings").open) $("settings").showModal();
+      return;
+    }
+    const files = await scanHandle(handle);
+    state.handle = handle;
+    state.fallbackFiles = [];
+    await loadFiles(files, handle.name, pickLatest);
+    if (remember) {
+      await saveMeta({folderName: handle.name, handle});
+    }
+    if (remember && state.sources.length && !state.failures.length && $("settings").open) $("settings").close();
+  } catch (error) {
+    $("settingsStatus").textContent = `Không mở được thư mục. ${error.message}`;
+    if (!$("settings").open) $("settings").showModal();
+  } finally {
+    busy(false);
+  }
+}
+
+function openSettings() {
+  reflectFolder();
+  const dlg = $("settings");
+  if (!dlg.open) {
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  }
+}
+
+async function syncFromDrive(pickLatest = false) {
+  if (!state.apiUrl) return {reports: [], failures: [], available: false};
+  const drv = await fetchDriveReports(state.apiUrl);
+  state.driveReports = drv.reports;
+  state.driveActive = drv.available && drv.reports.length > 0;
+  const combined = mergeDriveAndLocal(state.driveReports, state.localReports);
+  if (combined.length) {
+    state.sources = combined;
+    state.demo = false;
+    state.failures = drv.failures;
+    if (pickLatest) {
+      const latest = combined[0];
+      state.year = latest.year;
+      state.kind = latest.kind;
+      $("kind").value = latest.kind;
+      state.period = latest.period;
+    }
+  } else if (drv.failures.length) {
+    state.failures = drv.failures;
+  }
+  reflectFolder();
+  render();
+  return drv;
+}
+
+function bindEvents() {
+  for (const element of document.querySelectorAll("[data-icon]")) {
+    element.innerHTML = icon(element.dataset.icon);
+  }
+
+  $("saveApiBtn").onclick = async () => {
+    if (loading) return;
+    const url = tidy($("apiUrlInput").value);
+    state.apiUrl = url;
+    await saveMeta({apiUrl: url});
+    if (!url) {
+      state.driveReports = [];
+      state.driveActive = false;
+      $("settingsStatus").textContent = "Đã xóa URL kết nối Google Drive.";
+      reflectFolder();
+      render();
+      return;
+    }
+    busy(true);
+    try {
+      const drv = await syncFromDrive(true);
+      if (drv.reports.length) {
+        $("settingsStatus").textContent = `Kết nối thành công! Đã tải ${drv.reports.length} kỳ báo cáo từ Google Drive.`;
+      } else {
+        $("settingsStatus").textContent = drv.failures.length
+          ? drv.failures.join(" ")
+          : "Kết nối thành công nhưng thư mục Drive chưa có file .xlsx đúng định dạng tên (ví dụ T10-2026.xlsx).";
+      }
+    } finally {
+      busy(false);
+    }
+  };
+
+  $("folderButton").onclick = async () => {
+    if (typeof window.showDirectoryPicker !== "function") {
+      $("folderInput").click();
+      return;
+    }
+    try {
+      const handle = await window.showDirectoryPicker({id:"ho-so-qua-han", mode:"read"});
+      await useHandle(handle, {remember:true, pickLatest:true, requestPermission:true});
+    } catch (error) {
+      if (error.name === "SecurityError" || error.name === "NotSupportedError") $("folderInput").click();
+      else if (error.name !== "AbortError") $("settingsStatus").textContent = error.message;
+    }
+  };
+
+  $("filesButton").onclick = () => $("filesInput").click();
+
+  $("filesInput").onchange = async event => {
+    const files = Array.from(event.target.files);
+    event.target.value = "";
+    if (!files.length || loading) return;
+    busy(true);
+    try {
+      await loadFiles(files, state.folder || "Nạp từ tệp Excel", true);
+      if (state.sources.length && !state.failures.length && $("settings").open) $("settings").close();
+    } finally { busy(false); }
+  };
+
+  $("folderInput").onchange = async event => {
+    const files = Array.from(event.target.files);
+    event.target.value = "";
+    if (!files.length || loading) return;
+    const folder = files[0].webkitRelativePath.split("/")[0] || "Thư mục Excel";
+    const direct = files.filter(file => file.webkitRelativePath.split("/").length <= 2);
+    busy(true);
+    try {
+      state.fallbackFiles = files;
+      state.handle = null;
+      await loadFiles(direct, folder, true);
+      if (state.sources.length && !state.failures.length && $("settings").open) $("settings").close();
+    } finally { busy(false); }
+  };
+
+  $("refresh").onclick = async () => {
+    if (loading) return;
+    if (state.apiUrl) {
+      busy(true);
+      try {
+        await syncFromDrive(false);
+      } finally {
+        busy(false);
+      }
+      return;
+    }
+    if (state.handle) return useHandle(state.handle, {requestPermission:true, pickLatest:false});
+    openSettings();
+  };
+
+  $("demo").onclick = () => {
+    if (loading) return;
+    const combined = mergeDriveAndLocal(state.driveReports, state.localReports);
+    if (state.demo && combined.length) {
+      const latest = combined[0];
+      Object.assign(state, {sources:combined, demo:false, year:latest.year, kind:latest.kind, period:latest.period, unit:"", failures:[]});
+      $("kind").value = latest.kind;
+    } else {
+      Object.assign(state, {sources:sampleFiles(), demo:true, year:2026, kind:"T", period:10, unit:"", failures:[]});
+      $("kind").value = "T";
+    }
+    $("search").value = "";
+    clearDrill();
+    $("settingsStatus").textContent = "";
+    reflectFolder();
+    render();
+    if ($("settings").open) $("settings").close();
+  };
+
+  $("clearAllBtn").onclick = () => {
+    $("confirmClearBar").hidden = false;
+  };
+  $("confirmClearNo").onclick = () => {
+    $("confirmClearBar").hidden = true;
+  };
+  $("confirmClearYes").onclick = async () => {
+    await clearAllLocalReports();
+    state.localReports = [];
+    state.folder = null;
+    state.handle = null;
+    state.fallbackFiles = [];
+    const combined = mergeDriveAndLocal(state.driveReports, []);
+    if (combined.length) {
+      const latest = combined[0];
+      Object.assign(state, {sources:combined, demo:false, year:latest.year, kind:latest.kind, period:latest.period, unit:"", failures:[]});
+      $("kind").value = latest.kind;
+    } else {
+      Object.assign(state, {sources:sampleFiles(), demo:true, year:2026, kind:"T", period:10, unit:"", failures:[]});
+      $("kind").value = "T";
+    }
+    $("search").value = "";
+    clearDrill();
+    $("settingsStatus").textContent = "Đã xóa dữ liệu nạp thủ công trên trình duyệt.";
+    reflectFolder();
+    render();
+  };
+
+  $("year").onchange = event => { state.year = +event.target.value; clearDrill(); render(); };
+  $("kind").onchange = event => {
+    state.kind = event.target.value;
+    if (state.kind === "A") state.period = "A";
+    else if (state.period !== "A") state.period = state.kind === "Q" ? Math.ceil(state.period / 3) : (state.period - 1) * 3 + 1;
+    clearDrill();
+    render();
+  };
+  $("period").onchange = event => { state.period = event.target.value === "A" ? "A" : Number(event.target.value); clearDrill(); render(); };
+  $("unit").onchange = event => { state.unit = event.target.value; clearDrill(); render(); };
+  $("search").oninput = () => { state.page = 0; render(); };
+  $("prev").onclick = () => { state.page--; render(); };
+  $("next").onclick = () => { state.page++; render(); };
+  $("settingsTop").onclick = openSettings;
+  $("settingsNav").onclick = openSettings;
+  $("overviewNav").onclick = () => switchView("overview");
+  $("detailsNav").onclick = () => switchView("detail");
+}
+
+async function initApp() {
+  bindEvents();
+  switchView("overview");
+  render();
+
+  try {
+    const [localSaved, meta] = await Promise.all([
+      getAllLocalReports(),
+      getMeta()
+    ]);
+
+    state.localReports = localSaved;
+    state.apiUrl = meta.apiUrl || DEFAULT_DRIVE_API_URL;
+    if (meta.folderName) state.folder = meta.folderName;
+    if (meta.handle) state.handle = meta.handle;
+
+    if (state.apiUrl) {
+      $("sourceText").textContent = "Đang đồng bộ dữ liệu từ Google Drive…";
+      await syncFromDrive(true);
+    }
+
+    const combined = mergeDriveAndLocal(state.driveReports, state.localReports);
+    if (combined.length) {
+      const latest = combined[0];
+      state.sources = combined;
+      state.demo = false;
+      state.year = latest.year;
+      state.kind = latest.kind;
+      $("kind").value = latest.kind;
+      state.period = latest.period;
+      reflectFolder();
+      render();
+    } else if (meta.handle && !loading) {
+      reflectFolder();
+      if (await meta.handle.queryPermission({mode:"read"}) === "granted") {
+        await useHandle(meta.handle, {pickLatest:true});
+      } else {
+        $("sourceText").textContent = `Bấm Làm mới dữ liệu để kết nối lại thư mục ${meta.handle.name}.`;
+      }
+    } else if (!state.apiUrl) {
+      $("sourceText").textContent = "Chưa kết nối Google Drive. Bấm Cài đặt để dán URL Web App hoặc chọn file Excel.";
+    }
+  } catch (err) {
+    console.warn("Khởi tạo nguồn dữ liệu:", err);
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>
