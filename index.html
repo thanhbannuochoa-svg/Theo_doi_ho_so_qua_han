@@ -73,10 +73,10 @@ dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-r
     <footer>Thuế Thành phố Đồng Nai <span>·</span> Theo dõi hồ sơ thủ tục hành chính</footer>
   </main>
 </div>
-<dialog id="settings"><div class="dialog-head"><div><h2>Cài đặt nguồn dữ liệu</h2><p>Kết nối thư mục Google Drive qua Apps Script hoặc nạp thêm file Excel cục bộ.</p></div><form method="dialog"><button class="icon-button" aria-label="Đóng" data-icon="close"></button></form></div>
+<dialog id="settings"><div class="dialog-head"><div><h2>Cài đặt nguồn dữ liệu</h2><p>Kết nối thư mục.</p></div><form method="dialog"><button class="icon-button" aria-label="Đóng" data-icon="close"></button></form></div>
   <div class="folder-card"><span data-icon="folder"></span><div><strong id="folderName">Nguồn dữ liệu Google Drive</strong><small id="folderHint">Tự động đọc toàn bộ file .xlsx trong thư mục Drive</small></div></div>
   <div class="api-box">
-    <label for="apiUrlInput">URL Web App Google Apps Script</label>
+    <label for="apiUrlInput">URL Web App </label>
     <div class="api-row">
       <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
       <button type="button" id="saveApiBtn" class="button primary" style="min-height:34px;padding:5px 11px">Kết nối</button>
@@ -104,7 +104,7 @@ dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-r
 </dialog>
 
 <script type="module">
-// URL Web App mặc định để mọi máy mở lên tự động kết nối Google Drive
+// URL Web App mặc định 
 const DEFAULT_DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbw0lUuNBNX-6HQAO-EyH0sTd7DwWPKusxWmgkrOGNK7Rv8hm-V6e34oWzpQMjXFBVLjKw/exec";
 
 const tidy = value => String(value ?? "").trim().replace(/\s+/g, " ");
