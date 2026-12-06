@@ -78,7 +78,7 @@ dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-r
   <div class="api-box">
     <label for="apiUrlInput">URL Web App Google Apps Script</label>
     <div class="api-row">
-      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycbw0lUuNBNX-6HQAO-EyH0sTd7DwWPKusxWmgkrOGNK7Rv8hm-V6e34oWzpQMjXFBVLjKw/exec">
+      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
       <button type="button" id="saveApiBtn" class="button primary" style="min-height:34px;padding:5px 11px">Kết nối</button>
     </div>
   </div>
@@ -104,7 +104,8 @@ dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-r
 </dialog>
 
 <script type="module">
-const DEFAULT_DRIVE_API_URL = "";
+// URL Web App mặc định để mọi máy mở lên tự động kết nối Google Drive
+const DEFAULT_DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbw0lUuNBNX-6HQAO-EyH0sTd7DwWPKusxWmgkrOGNK7Rv8hm-V6e34oWzpQMjXFBVLjKw/exec";
 
 const tidy = value => String(value ?? "").trim().replace(/\s+/g, " ");
 const key = value => tidy(value).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("đ", "d");
@@ -653,6 +654,7 @@ async function getMeta() {
     if (apiUrl) meta.apiUrl = apiUrl;
     if (handle) meta.handle = handle;
   } catch {}
+  // Luôn ưu tiên DEFAULT_DRIVE_API_URL nếu người dùng chưa lưu URL tùy chỉnh khác
   if (!meta.apiUrl && DEFAULT_DRIVE_API_URL) meta.apiUrl = DEFAULT_DRIVE_API_URL;
   return meta;
 }
