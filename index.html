@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Theo dõi hồ sơ quá hạn.">
-<title>Thuế Đồng Nai</title>
+<meta name="description" content="Theo dõi hồ sơ quá hạn theo thuế cơ sở, phòng tổ và công chức thuế Đồng Nai.">
+<title>Theo dõi hồ sơ quá hạn | Thuế Đồng Nai</title>
 <style>
 :root{color-scheme:light;--navy:#14293c;--ink:#142b3d;--muted:#536879;--line:#dce6eb;--page:#f2f6f8;--teal:#087c71;--teal-soft:#e4f3ef;--red:#b73448;--red-soft:#fbeaec;--white:#fff;--shadow:0 2px 4px #182e4010;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;background:var(--page)}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #299f91;outline-offset:2px}button,select{touch-action:manipulation}[hidden]{display:none!important}svg{width:18px;height:18px;display:block;flex-shrink:0}p{margin:0;line-height:1.55}h1,h2{margin:0;letter-spacing:-.025em}
-.sidebar{position:fixed;inset:0 auto 0 0;width:223px;background:var(--navy);color:#d7e4ee;display:flex;flex-direction:column;padding:27px 15px 15px}.brand{display:flex;align-items:center;gap:10px;padding:0 4px 30px}.brand-mark{height:40px;width:40px;border-radius:11px;display:grid;place-items:center;background:#166a66;color:#c9f9ed;border:1px solid #2b837b}.brand-mark svg{width:23px;height:23px}.brand strong{font-size:13px;letter-spacing:.07em;color:#fff;display:block;white-space:nowrap}.brand small{font-size:12px;color:#b4c7d6;display:block;margin-top:3px}.sidebar nav{display:grid;gap:6px}.nav-button{width:100%;display:flex;align-items:center;gap:11px;border:0;border-radius:8px;text-align:left;padding:12px 11px;background:transparent;color:inherit;font-size:14px;font-weight:600}.nav-button:hover{background:#234057}.nav-button.active{color:#d3fff2;background:#23514f;box-shadow:inset 3px 0 #61c9b7}.side-footer{margin-top:auto;padding-top:12px;border-top:1px solid #31485a}.side-footer button{font-size:13px}
-.workspace{margin-left:223px}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px}.location{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.location strong{color:var(--ink)}.location svg{width:15px;height:15px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:223px;background:var(--navy);color:#d7e4ee;display:flex;flex-direction:column;padding:27px 15px 15px}.brand{display:flex;align-items:center;gap:10px;padding:0 4px 30px}.brand-mark{height:40px;width:40px;border-radius:11px;display:grid;place-items:center;background:#166a66;color:#c9f9ed;border:1px solid #2b837b}.brand-mark svg{width:23px;height:23px}.brand strong{font-size:13px;letter-spacing:.07em;color:#fff;display:block;white-space:nowrap}.brand small{font-size:12px;color:#b4c7d6;display:block;margin-top:3px}.sidebar nav{display:grid;gap:6px}.nav-button{width:100%;display:flex;align-items:center;gap:11px;border:0;border-radius:8px;text-align:left;padding:12px 11px;background:transparent;color:inherit;font-size:14px;font-weight:600}.nav-button:hover{background:#234057}.nav-button.active{color:#d3fff2;background:#23514f;box-shadow:inset 3px 0 #61c9b7}.side-footer{margin-top:auto;padding-top:12px;border-top:1px solid #31485a;display:grid;gap:4px}.side-footer button{font-size:13px}
+.workspace{margin-left:223px}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px;gap:12px}.location{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.location strong{color:var(--ink)}.location svg{width:15px;height:15px}.topbar-actions{display:flex;align-items:center;gap:8px}
 main{max-width:1570px;padding:28px 30px 16px;margin:0 auto}.page-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:23px}.page-title h1{font-size:clamp(25px,3vw,35px);line-height:1.18}.page-title p{color:var(--muted);margin-top:7px;font-size:14px}
-.button{background:white;border:1px solid #cfdde4;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:9px 13px;color:var(--ink);white-space:nowrap;font-size:13px;font-weight:650;min-height:39px}.button:hover{background:#edf5f6}.button.primary{background:#08766d;border-color:#08766d;color:#fff;box-shadow:0 2px 3px #07574425}.button.primary:hover{background:#095f58}
+.button{background:white;border:1px solid #cfdde4;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:9px 13px;color:var(--ink);white-space:nowrap;font-size:13px;font-weight:650;min-height:39px}.button:hover{background:#edf5f6}.button.primary{background:#08766d;border-color:#08766d;color:#fff;box-shadow:0 2px 3px #07574425}.button.primary:hover{background:#095f58}.button.admin-active{background:var(--teal-soft);border-color:#8fd1c6;color:#0f5c54}
 .panel{border:1px solid var(--line);background:#fff;border-radius:13px;box-shadow:var(--shadow);min-width:0}.filters{padding:15px 17px;display:grid;grid-template-columns:1fr 1fr 1.12fr 2.4fr;gap:14px}.filters label{display:grid;gap:6px;font-size:12px;font-weight:700}.filters select{background:#f9fbfc;color:var(--ink);border:1px solid #d6e1e7;border-radius:7px;min-height:39px;width:100%;padding:7px 9px;font-size:13px;font-weight:500}
 .source-line{margin:13px 0 15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.source-tag{display:inline-flex;align-items:center;gap:6px;background:#fff2d7;color:#775110;font-weight:700;padding:4px 9px;border-radius:999px}.source-tag.live{background:var(--teal-soft);color:#116159}.source-tag i,.legend i{width:8px;height:8px;border-radius:50%;display:inline-block;background:currentColor}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.card{padding:14px 15px;min-height:105px}.card-head{display:flex;gap:8px;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700}.card-icon{min-width:31px;height:31px;display:grid;place-items:center;border-radius:8px;background:var(--teal-soft);color:var(--teal)}.card-icon.alert{background:var(--red-soft);color:var(--red)}.card-icon svg{width:16px;height:16px}.value{display:block;font-size:28px;line-height:1.08;margin-top:4px;font-weight:750;font-variant-numeric:tabular-nums}.card small{display:block;color:var(--muted);margin-top:6px;font-size:11px}
@@ -19,12 +19,21 @@ main{max-width:1570px;padding:28px 30px 16px;margin:0 auto}.page-title{display:f
 .chart-head,.bar-row{display:grid;grid-template-columns:minmax(105px,1fr) minmax(70px,1.62fr) 42px;gap:9px;align-items:center}.chart-head{font-size:11px;color:var(--muted);padding:0 4px 7px}.chart-head span:last-child{text-align:right}.bar-row{width:100%;border:0;background:#fff;padding:6px 4px;text-align:left;color:var(--ink);min-height:29px;font-size:12px;border-radius:6px}.bar-row:hover,.rank-row:hover{background:#eff6f7}.bar-row.static{cursor:default}.bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track{height:10px;background:#eaf0f3;border-radius:3px;display:block;overflow:hidden}.fill{height:100%;display:block;border-radius:3px;background:#169a88}.bar-row.alert .fill{background:#d44c5e}.bar-amount{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}.bar-row.alert .bar-amount,.bar-row.alert .bar-label,.rank-row.alert .rank-name,.danger{color:var(--red)}.chart-list{max-height:385px;overflow:auto}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;border-top:1px solid #eaf0f2;margin-top:13px;padding-top:11px;font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}.legend i{flex-shrink:0;color:#169a88}.legend span+span i{color:#d44c5e}
 .ranking{display:flex;flex-direction:column}.rank-list{max-height:356px;overflow:auto}.rank-row{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 3px;border:0;border-bottom:1px solid #ebf0f3;background:#fff;color:var(--ink);font-size:12px}.rank-row.static{cursor:default}.ordinal{border-radius:6px;background:#eef3f6;color:#4e6475;text-align:center;padding:5px 1px;font-size:11px;font-weight:750}.rank-name{display:block;font-weight:650;overflow-wrap:anywhere}.rank-row small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.share{border-radius:6px;background:var(--teal-soft);padding:4px 6px;color:#116159;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.share.danger{background:var(--red-soft);color:var(--red)}.metric-note{display:flex;gap:7px;margin-top:auto;padding:10px 9px;background:#f1f6f8;border-radius:8px;color:var(--muted);font-size:11px}.metric-note svg{width:14px;height:14px;margin-top:2px}.ranking #rank{margin-bottom:12px}
 #drill{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:12px;color:var(--muted);flex-wrap:wrap}#drill button{min-height:30px;padding:4px 8px}.empty{color:var(--muted);text-align:center;font-size:13px;padding:30px 10px;line-height:1.55}.notice{background:#fff4db;border:1px solid #eed8aa;border-radius:8px;padding:10px 13px;margin-bottom:13px;font-size:12px;color:#714f15;line-height:1.55;overflow-wrap:anywhere}
-.records .panel-heading{padding:15px 17px 0}.search{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;color:var(--muted);min-width:0}.search input{min-width:0;width:164px;border:0;background:transparent;font-size:12px;color:var(--ink)}.search svg{width:15px;height:15px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;min-width:840px}th{background:#f0f5f7;color:#40596a;font-size:11px;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid #e8eef2}td:first-child{font-weight:650;white-space:nowrap}td:nth-last-child(-n+3){white-space:nowrap}.pagination{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:11px 13px;font-size:12px;color:var(--muted)}.pagination .button{min-height:31px;padding:4px 8px}footer{margin-top:15px;font-size:11px;color:var(--muted)}footer span{padding:0 4px}
-dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-radius:14px;padding:21px;color:var(--ink);box-shadow:0 20px 70px #08213840}dialog::backdrop{background:#0e253d9e}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dialog-head h2{font-size:21px}.dialog-head p,.file-format{font-size:13px;color:var(--muted);margin-top:6px}.icon-button{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}.folder-card{display:flex;gap:10px;align-items:center;background:var(--teal-soft);border-radius:9px;padding:12px;margin:14px 0;color:#125e55;overflow-wrap:anywhere}.folder-card small{display:block;font-size:12px;margin-top:2px}.dialog-buttons{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:15px}#settingsStatus{color:var(--muted);font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+.records .panel-heading{padding:15px 17px 0}.records-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.search{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;color:var(--muted);min-width:0}.search input{min-width:0;width:190px;border:0;background:transparent;font-size:12px;color:var(--ink)}.search svg{width:15px;height:15px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;min-width:1280px}th{background:#f0f5f7;color:#40596a;font-size:11px;white-space:nowrap;vertical-align:bottom}th,td{padding:10px 12px;border-bottom:1px solid #e8eef2;vertical-align:top}td:first-child,td:nth-child(2){font-weight:650;white-space:nowrap}td.proc-cell{min-width:340px;max-width:460px;white-space:normal;word-break:break-word;line-height:1.45}td.unit-cell{min-width:165px;white-space:normal;line-height:1.4}td.team-cell{min-width:185px;white-space:normal;line-height:1.4}td.person-cell{min-width:140px;white-space:normal;line-height:1.4}td:nth-last-child(-n+3){white-space:nowrap}
+tr.filter-row th{background:#f8fbfc;padding:6px 8px;border-bottom:1px solid var(--line)}
+.col-filter{width:100%;min-width:0;background:#fff;color:var(--ink);border:1px solid #d5e0e6;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:500;height:29px}
+.col-filter:focus{border-color:#087c71;outline:2px solid #087c7130}
+.clear-filters-btn{min-height:33px;padding:5px 10px;font-size:12px;border-color:#e5bcc3;color:var(--red)}
+.clear-filters-btn:hover{background:var(--red-soft)}
+.pagination{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:11px 13px;font-size:12px;color:var(--muted)}.pagination .button{min-height:31px;padding:4px 8px}footer{margin-top:15px;font-size:11px;color:var(--muted)}footer span{padding:0 4px}
+.staff-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.staff-controls select{background:#f9fbfc;color:var(--ink);border:1px solid var(--line);border-radius:7px;min-height:33px;padding:5px 9px;font-size:12px;font-weight:500;max-width:235px}.staff-table{min-width:780px}.staff-table td:first-child{width:54px;text-align:center}.staff-table td:nth-child(2){font-weight:650;white-space:normal}.staff-table td:nth-last-child(-n+2){white-space:nowrap;text-align:right}.staff-table th:nth-last-child(-n+2){text-align:right}.staff-row{cursor:pointer}.staff-row:hover{background:#eff6f7}.proc-rank-table{min-width:760px}.proc-rank-table td:first-child{width:54px;text-align:center}.proc-rank-table td:nth-child(2){font-weight:600;white-space:normal;word-break:break-word;line-height:1.45;min-width:340px}.proc-rank-table td:nth-last-child(-n+2){white-space:nowrap;text-align:right}.proc-rank-table th:nth-last-child(-n+2){text-align:right}.proc-row{cursor:pointer}.proc-row:hover{background:#eff6f7}.rank-badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;border-radius:6px;background:#eef3f6;color:#4e6475;font-weight:750;font-size:11px}.rank-badge.top1{background:#fde6e9;color:var(--red)}.rank-badge.top2{background:#fff1dc;color:#9a5b13}.rank-badge.top3{background:#e4f3ef;color:#087c71}
+dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-radius:14px;padding:21px;color:var(--ink);box-shadow:0 20px 70px #08213840}dialog#loginDialog{width:min(410px,calc(100vw - 30px))}dialog::backdrop{background:#0e253d9e}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dialog-head h2{font-size:21px}.dialog-head p,.file-format{font-size:13px;color:var(--muted);margin-top:6px}.icon-button{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}.folder-card{display:flex;gap:10px;align-items:center;background:var(--teal-soft);border-radius:9px;padding:12px;margin:14px 0;color:#125e55;overflow-wrap:anywhere}.folder-card small{display:block;font-size:12px;margin-top:2px}.dialog-buttons{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:15px}#settingsStatus{color:var(--muted);font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+.login-form{display:grid;gap:12px;margin-top:16px}.login-field{display:grid;gap:6px;font-size:12px;font-weight:700}.login-field input{border:1px solid #d6e1e7;border-radius:8px;padding:9px 11px;font-size:13px;background:#f9fbfc;color:var(--ink)}.login-error{font-size:12px;color:var(--red);background:var(--red-soft);border:1px solid #ecc6cd;border-radius:8px;padding:8px 11px}
+.admin-banner{margin-top:12px;padding:9px 12px;border-radius:8px;background:#f0f7f6;border:1px solid #cde4df;font-size:12px;color:#14564e;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .api-box{margin-top:12px;display:grid;gap:6px}.api-box label{font-size:12px;font-weight:700;color:var(--ink)}.api-row{display:flex;gap:7px}.api-row input{flex:1;min-width:0;border:1px solid #d6e1e7;border-radius:7px;padding:7px 10px;font-size:12px;background:#f9fbfc}
 .saved-box{margin-top:14px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#f9fbfc}.saved-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px}.saved-list{display:grid;gap:6px;max-height:156px;overflow:auto}.saved-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #e4edf1;border-radius:7px;padding:7px 9px;font-size:12px}.saved-meta{min-width:0}.saved-meta strong{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)}.badge-srv{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--teal-soft);color:var(--teal)}.badge-loc{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:#eef3f6;color:#4e6475}.saved-meta small{display:block;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.del-btn{border:1px solid #eed0d5;background:#fff;color:var(--red);border-radius:6px;width:26px;height:26px;display:grid;place-items:center;flex-shrink:0}.del-btn:hover{background:var(--red-soft)}.del-btn svg{width:14px;height:14px}.button.danger-outline{border-color:#e5bcc3;color:var(--red)}.button.danger-outline:hover{background:var(--red-soft)}.confirm-bar{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--red-soft);border:1px solid #ecc6cd;font-size:12px;color:#7f1d2d;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.confirm-actions{display:flex;gap:6px}
 @media(max-width:1050px){.sidebar{width:185px;padding-inline:10px}.workspace{margin-left:185px}main,.topbar{padding-inline:19px}.card{padding:11px}.analysis-grid{grid-template-columns:minmax(0,1.5fr) minmax(205px,1fr)}}
-@media(max-width:780px){.sidebar{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px}.workspace{margin:0}.brand{padding:0;margin-right:auto}.brand-mark{width:34px;height:34px}.sidebar nav{display:flex;gap:4px}.nav-button{padding:8px;font-size:12px;white-space:nowrap}.side-footer{display:none}.topbar{height:48px}.topbar .button{min-height:32px;padding:5px 8px}main{padding-top:18px}}
+@media(max-width:780px){.sidebar{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px}.workspace{margin:0}.brand{padding:0;margin-right:auto}.brand-mark{width:34px;height:34px}.sidebar nav{display:flex;gap:4px;flex-wrap:wrap}.nav-button{padding:8px;font-size:12px;white-space:nowrap}.side-footer{display:none}.topbar{height:48px}.topbar .button{min-height:32px;padding:5px 8px}main{padding-top:18px}}
 @media(max-width:550px){main,.topbar{padding-inline:12px}.brand strong{font-size:11px}.brand small{font-size:10px}.sidebar .nav-button svg{width:14px;height:14px}.page-title{align-items:flex-start;flex-direction:column}.filters,.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.unit-field{grid-column:1/-1}.analysis-grid{grid-template-columns:minmax(0,1fr)}.records .panel-heading{flex-wrap:wrap}.card{min-height:92px}.period-tag{white-space:normal}}
 </style>
 </head>
@@ -34,19 +43,29 @@ dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-r
   <nav aria-label="Điều hướng">
     <button id="overviewNav" class="nav-button active"><span data-icon="grid"></span>Tổng quan</button>
     <button id="detailsNav" class="nav-button"><span data-icon="files"></span>Chi tiết hồ sơ</button>
-    <button id="detailsNav" class="nav-button"><span data-icon="files"></span>Xếp hạng cán bộ</button>
+    <button id="staffNav" class="nav-button"><span data-icon="users"></span>Xếp hạng cán bộ</button>
+    <button id="procNav" class="nav-button"><span data-icon="list"></span>Xếp hạng TTHC</button>
   </nav>
-  <div class="side-footer"><button id="settingsNav" class="nav-button"><span data-icon="settings"></span>Cài đặt nguồn dữ liệu</button></div>
+  <div class="side-footer">
+    <button id="loginNav" class="nav-button"><span data-icon="lock"></span><span id="loginNavText">Đăng nhập Admin</span></button>
+    <button id="settingsNav" class="nav-button" hidden><span data-icon="settings"></span>Cài đặt nguồn dữ liệu</button>
+  </div>
 </aside>
 <div class="workspace">
-  <header class="topbar"><div class="location"><span data-icon="building"></span><span>Quản lý hồ sơ TTHC</span><span data-icon="right"></span><strong id="locationView">Tổng quan</strong></div><button class="button" id="settingsTop"><span data-icon="settings"></span>Cài đặt</button></header>
+  <header class="topbar">
+    <div class="location"><span data-icon="building"></span><span>Quản lý hồ sơ TTHC</span><span data-icon="right"></span><strong id="locationView">Tổng quan</strong></div>
+    <div class="topbar-actions">
+      <button class="button" id="loginTop"><span data-icon="lock"></span><span id="loginTopText">Đăng nhập</span></button>
+      <button class="button" id="settingsTop" hidden><span data-icon="settings"></span>Cài đặt</button>
+    </div>
+  </header>
   <main>
-    <div class="page-title"><div><h1 id="pageTitle">Theo dõi hồ sơ quá hạn</h1><p id="pageSubtitle">Đánh giá theo cơ quan thuế, phòng / tổ và công chức xử lý.</p></div><button class="button primary" id="refresh"><span data-icon="refresh"></span>Làm mới dữ liệu</button></div>
+    <div class="page-title"><div><h1 id="pageTitle">Theo dõi hồ sơ quá hạn</h1><p id="pageSubtitle">Đánh giá theo thuế cơ sở, phòng / tổ và công chức xử lý.</p></div><button class="button primary" id="refresh"><span data-icon="refresh"></span>Làm mới dữ liệu</button></div>
     <section class="filters panel" aria-label="Bộ lọc báo cáo">
       <label>Năm<select id="year"></select></label>
       <label>Loại kỳ<select id="kind"><option value="T">Tháng</option><option value="Q">Quý</option><option value="A">Tất cả</option></select></label>
       <label>Kỳ báo cáo<select id="period"></select></label>
-      <label class="unit-field">Phạm vi đơn vị<select id="unit"></select></label>
+      <label class="unit-field">Phạm vi thuế cơ sở<select id="unit"></select></label>
     </section>
     <div class="source-line"><span id="sourceTag" class="source-tag"><i></i><span>Dữ liệu minh họa</span></span><span id="sourceText">Đang kiểm tra nguồn dữ liệu…</span></div>
     <div id="warnings" class="notice" role="status" hidden></div>
@@ -54,30 +73,139 @@ dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-r
       <div class="cards" id="cards"></div>
       <div class="analysis-grid">
         <section class="panel chart-panel">
-          <div class="panel-heading"><div><h2 id="chartTitle">Hồ sơ quá hạn theo đơn vị</h2><p id="chartScope"></p></div><span class="period-tag" id="chartPeriod"></span></div>
+          <div class="panel-heading"><div><h2 id="chartTitle">Hồ sơ quá hạn theo thuế cơ sở</h2><p id="chartScope"></p></div><span class="period-tag" id="chartPeriod"></span></div>
           <div id="drill" hidden></div>
           <div id="chart"></div>
           <div class="legend"><span><i></i>Nhóm hồ sơ</span><span><i></i>Nhóm chưa xác định có số hồ sơ cao nhất</span></div>
         </section>
         <section class="panel ranking">
-          <div class="panel-heading"><div><h2 id="rankTitle">Xếp hạng đơn vị</h2><p>Theo số hồ sơ quá hạn</p></div><span class="rank-icon" data-icon="rank"></span></div>
+          <div class="panel-heading"><div><h2 id="rankTitle">Xếp hạng thuế cơ sở</h2><p>Theo số hồ sơ quá hạn</p></div><span class="rank-icon" data-icon="rank"></span></div>
           <div id="rank"></div>
           <div class="metric-note"><span data-icon="info"></span><p>Tỉ lệ bằng số hồ sơ quá hạn của mỗi nhóm chia cho tổng số hồ sơ quá hạn ở cấp đang xem.</p></div>
         </section>
       </div>
     </section>
+    <section class="panel records" id="staffPanel" hidden>
+      <div class="panel-heading">
+        <div><h2>Xếp hạng hồ sơ trễ hạn theo cán bộ</h2><p id="staffSummary"></p></div>
+        <div class="staff-controls">
+          <select id="staffUnitFilter" aria-label="Lọc theo thuế cơ sở"><option value="">Tất cả thuế cơ sở</option></select>
+          <select id="staffTeamFilter" aria-label="Lọc theo phòng / tổ"><option value="">Tất cả phòng / tổ</option></select>
+          <label class="search"><span data-icon="search"></span><input id="staffSearch" type="search" aria-label="Tìm cán bộ, phòng tổ" placeholder="Tìm cán bộ, phòng/tổ…"></label>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="staff-table">
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Cán bộ / Công chức</th>
+              <th>Cơ quan thuế xử lý</th>
+              <th>Phòng / tổ xử lý</th>
+              <th>Số hồ sơ trễ hạn</th>
+              <th>Trễ cao nhất</th>
+            </tr>
+          </thead>
+          <tbody id="staffRecords"></tbody>
+        </table>
+      </div>
+      <div id="staffPagination" class="pagination" hidden><button class="button" id="staffPrev">Trước</button><span id="staffPageCounter"></span><button class="button" id="staffNext">Sau</button></div>
+    </section>
+    <section class="panel records" id="procPanel" hidden>
+      <div class="panel-heading">
+        <div><h2>Xếp hạng thủ tục hành chính trễ hạn</h2><p id="procSummary"></p></div>
+        <div class="staff-controls">
+          <select id="procUnitFilter" aria-label="Lọc theo thuế cơ sở"><option value="">Tất cả thuế cơ sở</option></select>
+          <select id="procTeamFilter" aria-label="Lọc theo phòng / tổ"><option value="">Tất cả phòng / tổ</option></select>
+          <label class="search"><span data-icon="search"></span><input id="procSearch" type="search" aria-label="Tìm tên thủ tục hành chính" placeholder="Tìm tên TTHC, mã thủ tục…"></label>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="proc-rank-table">
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Tên thủ tục hành chính</th>
+              <th>Số hồ sơ trễ hạn</th>
+              <th>Trễ cao nhất</th>
+            </tr>
+          </thead>
+          <tbody id="procRecords"></tbody>
+        </table>
+      </div>
+      <div id="procPagination" class="pagination" hidden><button class="button" id="procPrev">Trước</button><span id="procPageCounter"></span><button class="button" id="procNext">Sau</button></div>
+    </section>
     <section class="panel records" id="recordsPanel">
-      <div class="panel-heading"><div><h2>Chi tiết hồ sơ quá hạn</h2><p id="recordCount"></p></div><label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Tìm hồ sơ" placeholder="Tìm mã hồ sơ, công chức…"></label></div>
-      <div class="table-scroll"><table><thead><tr><th>Mã giao dịch TTHC</th><th>CQT tiếp nhận</th><th>CQT xử lý</th><th>Phòng / tổ xử lý</th><th>Công chức</th><th>Hạn xử lý</th><th>Kết thúc xử lý</th><th>Trễ hạn</th></tr></thead><tbody id="records"></tbody></table></div>
+      <div class="panel-heading">
+        <div><h2>Chi tiết hồ sơ quá hạn</h2><p id="recordCount"></p></div>
+        <div class="records-actions">
+          <button type="button" id="clearColFilters" class="button clear-filters-btn" hidden>Xóa lọc bảng</button>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Tìm nhanh toàn bảng" placeholder="Tìm nhanh toàn bảng…"></label>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã giao dịch TTHC</th>
+              <th>Mã số thuế</th>
+              <th>Tên thủ tục hành chính</th>
+              <th>CQT xử lý</th>
+              <th>Phòng / tổ xử lý</th>
+              <th>Công chức</th>
+              <th>Hạn xử lý</th>
+              <th>Kết thúc xử lý</th>
+              <th>Trễ hạn</th>
+            </tr>
+            <tr class="filter-row" aria-label="Bộ lọc trực tiếp theo cột">
+              <th><input id="fId" class="col-filter" type="search" placeholder="Lọc mã GD…"></th>
+              <th><input id="fTaxCode" class="col-filter" type="search" placeholder="Lọc MST…"></th>
+              <th><select id="fProcedure" class="col-filter" aria-label="Lọc tên thủ tục hành chính"><option value="">Tất cả TTHC</option></select></th>
+              <th><select id="fHandled" class="col-filter" aria-label="Lọc CQT xử lý"><option value="">Tất cả CQT</option></select></th>
+              <th><select id="fTeam" class="col-filter" aria-label="Lọc phòng / tổ"><option value="">Tất cả phòng/tổ</option></select></th>
+              <th><select id="fPerson" class="col-filter" aria-label="Lọc công chức"><option value="">Tất cả công chức</option></select></th>
+              <th><input id="fDue" class="col-filter" type="search" placeholder="Ngày hạn…"></th>
+              <th><input id="fDone" class="col-filter" type="search" placeholder="Ngày xong…"></th>
+              <th><select id="fLate" class="col-filter" aria-label="Lọc mức trễ hạn"><option value="">Tất cả mức trễ</option><option value="lt1">Dưới 1 ngày</option><option value="1to3">1 – 3 ngày</option><option value="3to7">3 – 7 ngày</option><option value="gt7">Trên 7 ngày</option><option value="open">Chưa kết thúc</option></select></th>
+            </tr>
+          </thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
       <div id="pagination" class="pagination" hidden><button class="button" id="prev">Trước</button><span id="pageCounter"></span><button class="button" id="next">Sau</button></div>
     </section>
     <footer>Thuế Thành phố Đồng Nai <span>·</span> Theo dõi hồ sơ thủ tục hành chính</footer>
   </main>
 </div>
-<dialog id="settings"><div class="dialog-head"><div><h2>Cài đặt nguồn dữ liệu</h2><p>Kết nối thư mục.</p></div><form method="dialog"><button class="icon-button" aria-label="Đóng" data-icon="close"></button></form></div>
+
+<dialog id="loginDialog">
+  <div class="dialog-head">
+    <div><h2>Đăng nhập quản trị</h2><p>Chỉ tài khoản Admin mới có quyền nạp hoặc cấu hình nguồn dữ liệu.</p></div>
+    <form method="dialog"><button class="icon-button" aria-label="Đóng" data-icon="close"></button></form>
+  </div>
+  <form id="loginForm" class="login-form">
+    <label class="login-field">Tên đăng nhập
+      <input id="loginUser" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập" required>
+    </label>
+    <label class="login-field">Mật khẩu
+      <input id="loginPass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+    </label>
+    <div id="loginError" class="login-error" role="alert" hidden></div>
+    <div class="dialog-buttons" style="margin-top:4px">
+      <button type="button" id="loginCancelBtn" class="button">Hủy</button>
+      <button type="submit" class="button primary"><span data-icon="lock"></span>Đăng nhập</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settings"><div class="dialog-head"><div><h2>Cài đặt nguồn dữ liệu</h2><p>Kết nối thư mục Google Drive qua Apps Script hoặc nạp thêm file Excel cục bộ.</p></div><form method="dialog"><button class="icon-button" aria-label="Đóng" data-icon="close"></button></form></div>
+  <div class="admin-banner">
+    <span>Đang đăng nhập với quyền <strong>Admin</strong></span>
+    <button type="button" id="logoutBtn" class="button danger-outline" style="min-height:28px;padding:3px 9px;font-size:11px">Đăng xuất</button>
+  </div>
   <div class="folder-card"><span data-icon="folder"></span><div><strong id="folderName">Nguồn dữ liệu Google Drive</strong><small id="folderHint">Tự động đọc toàn bộ file .xlsx trong thư mục Drive</small></div></div>
   <div class="api-box">
-    <label for="apiUrlInput">URL Web App </label>
+    <label for="apiUrlInput">URL Web App Google Apps Script</label>
     <div class="api-row">
       <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
       <button type="button" id="saveApiBtn" class="button primary" style="min-height:34px;padding:5px 11px">Kết nối</button>
@@ -105,8 +233,10 @@ dialog{width:min(540px,calc(100vw - 30px));border:1px solid var(--line);border-r
 </dialog>
 
 <script type="module">
-// URL Web App mặc định 
 const DEFAULT_DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbw0lUuNBNX-6HQAO-EyH0sTd7DwWPKusxWmgkrOGNK7Rv8hm-V6e34oWzpQMjXFBVLjKw/exec";
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "admin";
+const SESSION_ADMIN_KEY = "tdn_hsqh_admin_auth_v1";
 
 const tidy = value => String(value ?? "").trim().replace(/\s+/g, " ");
 const key = value => tidy(value).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("đ", "d");
@@ -116,6 +246,7 @@ const unitOrderMap = new Map(units.map((name, idx) => [key(name), idx]));
 const missingUnit = "Chưa xác định cơ quan";
 const missingTeam = "Chưa xác định phòng / tổ";
 const missingPerson = "Chưa xác định công chức";
+const missingProcedure = "Chưa xác định TTHC";
 
 const unspecified = /^(?:(?:don vi|co quan(?: thue)?|cqt|phong ban|phong\s*\/\s*to|cong chuc|can bo) )?chua xac dinh(?: (?:don vi|co quan(?: thue)?|cqt|phong ban|phong\s*\/\s*to|cong chuc|can bo))?$/;
 function groupName(value, fallback) {
@@ -123,13 +254,32 @@ function groupName(value, fallback) {
   return !name || unspecified.test(key(name)) ? fallback : name;
 }
 
+const districtToBaseMap = [
+  {pattern: /\b(?:tp\.?|thanh pho|khu vuc)?\s*bien hoa\b/, unit: units[1]},
+  {pattern: /\b(?:huyen|khu vuc)?\s*nhon trach\b/, unit: units[2]},
+  {pattern: /\b(?:huyen|khu vuc)?\s*long thanh\b/, unit: units[3]},
+  {pattern: /\b(?:huyen|khu vuc)?\s*trang bom\b/, unit: units[4]},
+  {pattern: /\b(?:huyen|khu vuc)?\s*vinh cuu\b/, unit: units[5]},
+  {pattern: /\b(?:tp\.?|thanh pho|tx\.?|thi xa|khu vuc)?\s*long khanh\b/, unit: units[6]},
+  {pattern: /\b(?:huyen|khu vuc)?\s*cam my\b/, unit: units[7]},
+  {pattern: /\b(?:huyen|khu vuc)?\s*xuan loc\b/, unit: units[8]},
+  {pattern: /\b(?:huyen|khu vuc)?\s*thong nhat\b/, unit: units[9]},
+  {pattern: /\b(?:huyen|khu vuc)?\s*(?:dinh quan|tan phu)\b/, unit: units[10]}
+];
+
 function office(value) {
   const name = tidy(value);
   const normalized = key(name);
+  if (!name || unspecified.test(normalized)) return missingUnit;
   const number = Number(normalized.match(/\bthue co so\s*0?(10|[1-9])\b/)?.[1]);
   if (number) return units[number];
-  if (/\bthue (?:thanh pho|tp\.?|tinh)\s+dong nai\b/.test(normalized)) return units[0];
-  return groupName(name, missingUnit);
+  if (/\bthue (?:thanh pho|tp\.?|tinh)\s+dong nai\b/.test(normalized) || /\bvan phong\s+(?:cuc\s+)?thue\b/.test(normalized)) {
+    return units[0];
+  }
+  for (const rule of districtToBaseMap) {
+    if (rule.pattern.test(normalized)) return rule.unit;
+  }
+  return missingUnit;
 }
 
 function filePeriod(name) {
@@ -215,6 +365,8 @@ function dateValue(value, date1904) {
 const headers = {
   id: ["ma giao dich tthc","ma ho so","ma ho so tthc"],
   electronic: ["ma giao dich dien tu"],
+  taxCode: ["ma so thue","mst","ma so thue nnt"],
+  procedure: ["thu tuc hanh chinh","ten thu tuc hanh chinh","ten tthc","thu tuc"],
   received: ["cqt tiep nhan","co quan thue tiep nhan"],
   handled: ["cqt xu ly","co quan thue xu ly"],
   team: ["phong ban xu ly","phong to xu ly","phong / to xu ly","phong/to xu ly"],
@@ -267,10 +419,20 @@ async function readWorkbook(buffer, now) {
       if (due === null || end === null) missingDates++;
       if (due !== null && end !== null && end <= due) continue;
       const receiving = field("received");
+      const rawProc = tidy(field("procedure")).replace(/[”"]+$/g, "");
       rows.push({
-        id: id || electronic, electronic, received: office(receiving),
-        handled: office(field("handled") || receiving), team: groupName(field("team"), missingTeam), person: groupName(field("person"), missingPerson),
-        due, done, late: due !== null && end !== null ? end - due : null, status: field("status")
+        id: id || electronic,
+        electronic,
+        taxCode: field("taxCode"),
+        procedure: rawProc || missingProcedure,
+        received: office(receiving),
+        handled: office(field("handled") || receiving),
+        team: groupName(field("team"), missingTeam),
+        person: groupName(field("person"), missingPerson),
+        due,
+        done,
+        late: due !== null && end !== null ? end - due : null,
+        status: field("status")
       });
     }
   }
@@ -347,6 +509,9 @@ const icons = {
   building:'<path d="m3 9 9-5 9 5M4 10h16M6 10v8m4-8v8m4-8v8m4-8v8M3 19h18"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   files:'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0v6h5M8 13h6m-6 4h6"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3-.8 2.5-2 .9-2.4-1-2 3.4 1.8 1.8v2.8l-1.8 1.8 2 3.4 2.4-1 2 .9.8 2.5h4l.8-2.5 2-.9 2.4 1 2-3.4-1.8-1.8v-2.8l1.8-1.8-2-3.4-2.4 1-2-.9L14 3z"/>',
   refresh:'<path d="M20 7v5h-5M4 17v-5h5m-4-1a7 7 0 0 1 12-5l3 4M4 14l3 4a7 7 0 0 0 12-5"/>',
   right:'<path d="m9 6 6 6-6 6"/>',
@@ -368,21 +533,73 @@ const timeOffset = 7 * 3600000;
 const showDate = stamp => stamp === null || stamp === undefined ? "—" : date.format(stamp);
 const esc = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
 const pageSize = 10;
+const staffPageSize = 15;
+const procPageSize = 15;
 const scopeAll = "Toàn bộ Thuế Thành phố Đồng Nai";
-const state = {sources:[], driveReports:[], localReports:[], apiUrl:DEFAULT_DRIVE_API_URL, demo:true, driveActive:false, folder:null, handle:null, fallbackFiles:[], year:2026, kind:"T", period:10, unit:"", team:"", person:"", page:0, view:"overview", failures:[]};
+const colFilters = {id:"", taxCode:"", procedure:"", handled:"", team:"", person:"", due:"", done:"", late:""};
+const state = {isAdmin:false, sources:[], driveReports:[], localReports:[], apiUrl:DEFAULT_DRIVE_API_URL, demo:true, driveActive:false, folder:null, handle:null, fallbackFiles:[], year:2026, kind:"T", period:10, unit:"", team:"", person:"", staffTeam:"", staffPage:0, procTeam:"", procPage:0, page:0, view:"overview", failures:[]};
 
 function sampleFiles() {
   const counts = [52,12,8,6,5,4,3,2,2,1,1];
   const teams = ["Tổ Nghiệp vụ, dự toán, pháp chế", "Tổ Quản lý các khoản thu khác", "Tổ Quản lý, hỗ trợ doanh nghiệp"];
+  const procs = [
+    "1.010337 - Đăng ký sử dụng hoá đơn điện tử/ Thay đổi nội dung đăng ký sử dụng hoá đơn điện tử/ ủy nhiệm lập hóa đơn điện tử/ Chuyển đổi áp dụng hóa đơn điện tử có mã của cơ quan thuế",
+    "1.008503 - Đăng ký thay đổi thông tin đăng ký thuế không làm thay đổi cơ quan thuế quản lý trực tiếp (trừ trường hợp đăng ký thuế theo cơ chế một cửa liên thông qua cơ quan đăng ký kinh doanh)",
+    "1.008345 - Tra soát, điều chỉnh thông tin thu và xử lý chứng từ nộp thuế có sai, sót"
+  ];
   const rows = counts.flatMap((count, unitIndex) => Array.from({length:count}, (_, rowIndex) => {
     const day = 6 + (rowIndex % 20);
     const due = Date.UTC(2026,9,day,17);
     const late = (rowIndex % 5 + 1) * 86400000 + 7200000;
-    return {id:`MH-${unitIndex + 1}-${String(rowIndex + 1).padStart(3,"0")}`, received:units[unitIndex], handled:units[unitIndex], team:teams[rowIndex % (rowIndex < count * .6 ? 1 : 3)], person:`Công chức minh họa ${rowIndex % (rowIndex < count * .65 ? 1 : 4) + 1}`, due, done:due + late, late, status:"Đã trả kết quả"};
+    return {
+      id:`MH-${unitIndex + 1}-${String(rowIndex + 1).padStart(3,"0")}`,
+      taxCode:`3600${String(100000 + unitIndex * 1000 + rowIndex)}`,
+      procedure:procs[rowIndex % procs.length],
+      received:units[unitIndex],
+      handled:units[unitIndex],
+      team:teams[rowIndex % (rowIndex < count * .6 ? 1 : 3)],
+      person:`Công chức minh họa ${rowIndex % (rowIndex < count * .65 ? 1 : 4) + 1}`,
+      due,
+      done:due + late,
+      late,
+      status:"Đã trả kết quả"
+    };
   }));
   return [{key:"2026-T-10", name:"Dữ liệu minh họa", year:2026, kind:"T", period:10, rows, missingDates:0}];
 }
 state.sources = sampleFiles();
+
+function updateAuthUI() {
+  const logged = state.isAdmin;
+  $("settingsTop").hidden = !logged;
+  $("settingsNav").hidden = !logged;
+  $("loginTopText").textContent = logged ? "Admin (Đăng xuất)" : "Đăng nhập";
+  $("loginNavText").textContent = logged ? "Đăng xuất Admin" : "Đăng nhập Admin";
+  $("loginTop").classList.toggle("admin-active", logged);
+}
+
+function setAdminSession(active) {
+  state.isAdmin = Boolean(active);
+  try {
+    if (state.isAdmin) sessionStorage.setItem(SESSION_ADMIN_KEY, "1");
+    else sessionStorage.removeItem(SESSION_ADMIN_KEY);
+  } catch {}
+  updateAuthUI();
+  if (!state.isAdmin && $("settings").open) $("settings").close();
+}
+
+function openLoginDialog() {
+  $("loginError").hidden = true;
+  $("loginError").textContent = "";
+  $("loginUser").value = "";
+  $("loginPass").value = "";
+  const dlg = $("loginDialog");
+  if (!dlg.open) {
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  }
+  setTimeout(() => $("loginUser").focus(), 30);
+}
 
 const sortReportsDesc = list => list.slice().sort((a, b) =>
   b.year - a.year ||
@@ -409,21 +626,51 @@ const setPeriodOptions = () => {
   $("period").replaceChildren(new Option("Tất cả", "A"), ...Array.from({length:limit}, (_, i) => new Option(`${kindText} ${i + 1}`, i + 1)));
   $("period").value = state.period;
 };
+function resetColFilters() {
+  for (const k of Object.keys(colFilters)) colFilters[k] = "";
+  $("fId").value = "";
+  $("fTaxCode").value = "";
+  $("fProcedure").value = "";
+  $("fHandled").value = "";
+  $("fTeam").value = "";
+  $("fPerson").value = "";
+  $("fDue").value = "";
+  $("fDone").value = "";
+  $("fLate").value = "";
+}
 function clearDrill() {
   state.team = "";
   state.person = "";
+  state.staffTeam = "";
+  state.staffPage = 0;
+  state.procTeam = "";
+  state.procPage = 0;
   state.page = 0;
+  resetColFilters();
 }
 function switchView(view) {
   state.view = view;
   $("overview").hidden = view !== "overview";
+  $("staffPanel").hidden = view !== "staff";
+  $("procPanel").hidden = view !== "proc";
+  $("recordsPanel").hidden = view === "staff" || view === "proc";
   $("overviewNav").classList.toggle("active", view === "overview");
   $("detailsNav").classList.toggle("active", view === "detail");
+  $("staffNav").classList.toggle("active", view === "staff");
+  $("procNav").classList.toggle("active", view === "proc");
   $("overviewNav").toggleAttribute("aria-current", view === "overview");
   $("detailsNav").toggleAttribute("aria-current", view === "detail");
-  $("locationView").textContent = view === "overview" ? "Tổng quan" : "Chi tiết hồ sơ";
-  $("pageTitle").textContent = view === "overview" ? "Theo dõi hồ sơ quá hạn" : "Chi tiết hồ sơ quá hạn";
-  $("pageSubtitle").textContent = view === "overview" ? "Đánh giá theo cơ quan thuế, phòng / tổ và công chức xử lý." : "Tra cứu hồ sơ theo bộ lọc và cấp đang xem.";
+  $("staffNav").toggleAttribute("aria-current", view === "staff");
+  $("procNav").toggleAttribute("aria-current", view === "proc");
+  $("locationView").textContent = view === "overview" ? "Tổng quan" : view === "detail" ? "Chi tiết hồ sơ" : view === "staff" ? "Xếp hạng cán bộ" : "Xếp hạng TTHC";
+  $("pageTitle").textContent = view === "overview" ? "Theo dõi hồ sơ quá hạn" : view === "detail" ? "Chi tiết hồ sơ quá hạn" : view === "staff" ? "Xếp hạng cán bộ trễ hạn" : "Xếp hạng TTHC trễ hạn";
+  $("pageSubtitle").textContent = view === "overview"
+    ? "Đánh giá theo thuế cơ sở, phòng / tổ và công chức xử lý."
+    : view === "detail"
+      ? "Tra cứu hồ sơ theo bộ lọc và cấp đang xem."
+      : view === "staff"
+        ? "Tổng hợp số lượng hồ sơ bị trễ hạn của từng cán bộ theo thuế cơ sở và phòng / tổ."
+        : "Thống kê và xếp hạng các thủ tục hành chính bị trễ hạn nhiều nhất từ trên xuống dưới.";
 }
 function chooseGroup(id, groups, field) {
   const group = groups.find(item => item.id === id);
@@ -434,8 +681,10 @@ function chooseGroup(id, groups, field) {
   } else if (field === "team") {
     state.team = group.id;
     state.person = "";
+    resetColFilters();
   } else {
     state.person = group.id;
+    resetColFilters();
   }
   state.page = 0;
   render();
@@ -454,13 +703,10 @@ function render() {
   yearOptions();
   setPeriodOptions();
   const result = periodRows(state.sources, state.year, state.kind, state.period);
-  const officialKeys = new Set(units.map(key));
-  const otherUnits = new Map();
-  for (const row of result.rows) {
-    for (const name of [row.received, row.handled]) if (!officialKeys.has(key(name))) otherUnits.set(key(name), name);
-  }
-  state.unit = [...units, ...otherUnits.values()].find(name => key(name) === key(state.unit)) ?? "";
-  $("unit").replaceChildren(new Option(scopeAll, ""), ...[...units, ...otherUnits.values()].map(name => new Option(name, name)));
+  const hasUnknownUnit = result.rows.some(row => key(row.received) === key(missingUnit) || key(row.handled) === key(missingUnit));
+  const allUnitList = hasUnknownUnit ? [...units, missingUnit] : [...units];
+  state.unit = allUnitList.find(name => key(name) === key(state.unit)) ?? "";
+  $("unit").replaceChildren(new Option(scopeAll, ""), ...allUnitList.map(name => new Option(name, name)));
   $("unit").value = state.unit;
   const isCumulative = state.period === "A";
   const latest = result.latest;
@@ -474,7 +720,7 @@ function render() {
   const groups = groupRows(filtered, field);
   const chartGroups = sortChartGroups(groups, field);
   const person = team ? groups.find(item => item.id === state.person) : null;
-  const labels = {received:"đơn vị", team:"phòng / tổ", person:"công chức"};
+  const labels = {received:"thuế cơ sở", team:"phòng / tổ", person:"công chức"};
   const label = labels[field];
   const scope = person?.name ?? team?.name ?? state.unit;
   const recordRows = person ? filtered.filter(row => identity(row.person) === person.id) : filtered;
@@ -490,7 +736,7 @@ function render() {
   $("rankTitle").textContent = `Xếp hạng ${label}`;
   const empty = result.files.length ? "Không có hồ sơ quá hạn trong phạm vi này." : "Chưa có file dữ liệu cho kỳ đã chọn.";
   const max = groups[0]?.count ?? 1;
-  $("chart").innerHTML = chartGroups.length ? `<div class="chart-head"><span>${field === "received" ? "Đơn vị" : field === "team" ? "Phòng / tổ" : "Công chức"}</span><span></span><span>Hồ sơ</span></div><div class="chart-list">${chartGroups.map(group => `<button type="button" class="bar-row ${group.alert ? "alert" : ""}" data-group="${esc(group.id)}" aria-label="${esc(group.name)}, ${group.count} hồ sơ, tỉ lệ ${pct.format(group.share)}" title="${esc(group.name)} · ${int.format(group.count)} hồ sơ · ${pct.format(group.share)}"><span class="bar-label">${esc(field === "received" ? group.name.replace(/ Thành phố Đồng Nai$/, "").replace(/^Thuế$/, "Thuế Thành phố Đồng Nai") : group.name)}</span><span class="track"><span class="fill" style="width:${100 * group.count / max}%"></span></span><span class="bar-amount">${int.format(group.count)}</span></button>`).join("")}</div>` : `<p class="empty">${empty}</p>`;
+  $("chart").innerHTML = chartGroups.length ? `<div class="chart-head"><span>${field === "received" ? "Thuế cơ sở" : field === "team" ? "Phòng / tổ" : "Công chức"}</span><span></span><span>Hồ sơ</span></div><div class="chart-list">${chartGroups.map(group => `<button type="button" class="bar-row ${group.alert ? "alert" : ""}" data-group="${esc(group.id)}" aria-label="${esc(group.name)}, ${group.count} hồ sơ, tỉ lệ ${pct.format(group.share)}" title="${esc(group.name)} · ${int.format(group.count)} hồ sơ · ${pct.format(group.share)}"><span class="bar-label">${esc(field === "received" ? group.name.replace(/ Thành phố Đồng Nai$/, "").replace(/^Thuế$/, "Thuế Thành phố Đồng Nai") : group.name)}</span><span class="track"><span class="fill" style="width:${100 * group.count / max}%"></span></span><span class="bar-amount">${int.format(group.count)}</span></button>`).join("")}</div>` : `<p class="empty">${empty}</p>`;
   $("rank").innerHTML = groups.length ? `<div class="rank-list">${groups.map((group, index) => `<button type="button" class="rank-row ${group.alert ? "alert" : ""}" data-group="${esc(group.id)}"><span class="ordinal">${index + 1}</span><span><span class="rank-name">${esc(group.name)}</span><small>${int.format(group.count)} hồ sơ</small></span><span class="share ${group.alert ? "danger" : ""}">${pct.format(group.share)}</span></button>`).join("")}</div>` : "";
   for (const button of document.querySelectorAll("[data-group]")) button.onclick = () => chooseGroup(button.dataset.group, groups, field);
   $("drill").hidden = !state.unit;
@@ -500,6 +746,7 @@ function render() {
     if (button.dataset.level !== "team") state.team = "";
     state.person = "";
     state.page = 0;
+    resetColFilters();
     render();
   };
   const tag = $("sourceTag");
@@ -507,7 +754,7 @@ function render() {
   tag.lastElementChild.textContent = state.demo ? "Dữ liệu minh họa" : (state.driveActive ? "Google Drive" : "Dữ liệu Excel đã lưu");
   const totalCombined = mergeDriveAndLocal(state.driveReports, state.localReports).length;
   const sourceText = state.demo
-    ? (totalCombined ? `Đang xem thử dữ liệu minh họa (Có sẵn ${totalCombined} kỳ dữ liệu).` : "Dán URL Google Apps Script trong Cài đặt hoặc chọn file Excel.")
+    ? (totalCombined ? `Đang xem thử dữ liệu minh họa (Có sẵn ${totalCombined} kỳ dữ liệu).` : "Đăng nhập Admin để kết nối Google Drive hoặc nạp file Excel.")
     : `${state.driveActive ? "Google Drive" : (state.folder || "Kho trình duyệt")} · Tổng ${state.sources.length} kỳ (${result.files.length} file khớp kỳ đang chọn)`;
   const fromMonths = result.fallbackQuarters.flatMap(quarter => quarter.months);
   const fallback = !state.demo && fromMonths.length ? ` · Dùng báo cáo tháng ${fromMonths.join(", ")} cho quý chưa có file riêng` : "";
@@ -519,16 +766,271 @@ function render() {
   if (!state.demo && state.failures.length) messages.push(...state.failures);
   $("warnings").textContent = messages.join(" ");
   $("warnings").hidden = !messages.length;
+  renderStaffRanking(unitRows, allUnitList);
+  renderProcRanking(unitRows, allUnitList);
   renderTable(recordRows, scope);
 }
 
+function renderStaffRanking(unitRows, allUnitList) {
+  $("staffUnitFilter").replaceChildren(
+    new Option("Tất cả thuế cơ sở", ""),
+    ...allUnitList.map(name => new Option(name, name))
+  );
+  $("staffUnitFilter").value = state.unit;
+
+  const teamsMap = new Map();
+  for (const row of unitRows) {
+    const tId = identity(row.team);
+    if (!teamsMap.has(tId)) teamsMap.set(tId, row.team);
+  }
+  const sortedTeams = [...teamsMap.entries()].sort((a, b) => a[1].localeCompare(b[1], "vi", {numeric:true}));
+  if (state.staffTeam && !teamsMap.has(state.staffTeam)) state.staffTeam = "";
+  $("staffTeamFilter").replaceChildren(
+    new Option("Tất cả phòng / tổ", ""),
+    ...sortedTeams.map(([id, name]) => new Option(name, id))
+  );
+  $("staffTeamFilter").value = state.staffTeam;
+
+  const scopedRows = state.staffTeam
+    ? unitRows.filter(row => identity(row.team) === state.staffTeam)
+    : unitRows;
+
+  const staffMap = new Map();
+  for (const row of scopedRows) {
+    const compositeKey = `${key(row.handled)}||${identity(row.team)}||${identity(row.person)}`;
+    const item = staffMap.get(compositeKey) ?? {
+      key: compositeKey,
+      person: row.person,
+      handled: row.handled,
+      team: row.team,
+      count: 0,
+      maxLate: null
+    };
+    item.count++;
+    if (row.late !== null && (item.maxLate === null || row.late > item.maxLate)) {
+      item.maxLate = row.late;
+    }
+    staffMap.set(compositeKey, item);
+  }
+
+  const rankedAll = [...staffMap.values()]
+    .sort((a, b) =>
+      b.count - a.count ||
+      (b.maxLate ?? -1) - (a.maxLate ?? -1) ||
+      a.person.localeCompare(b.person, "vi", {numeric:true})
+    )
+    .map((item, idx) => ({
+      ...item,
+      rank: idx + 1
+    }));
+
+  const term = key($("staffSearch").value);
+  const filteredStaff = term
+    ? rankedAll.filter(item => [item.person, item.handled, item.team].some(v => key(v).includes(term)))
+    : rankedAll;
+
+  const pages = Math.max(1, Math.ceil(filteredStaff.length / staffPageSize));
+  state.staffPage = Math.min(state.staffPage, pages - 1);
+  const scopeDesc = state.unit ? state.unit : scopeAll;
+  const teamDesc = state.staffTeam ? ` · ${teamsMap.get(state.staffTeam)}` : "";
+  $("staffSummary").textContent = `${int.format(filteredStaff.length)} cán bộ · Tổng ${int.format(scopedRows.length)} hồ sơ trễ hạn (${scopeDesc}${teamDesc})`;
+
+  const slice = filteredStaff.slice(state.staffPage * staffPageSize, (state.staffPage + 1) * staffPageSize);
+  $("staffRecords").innerHTML = slice.length
+    ? slice.map(item => {
+        const badgeCls = item.rank === 1 ? "top1" : item.rank === 2 ? "top2" : item.rank === 3 ? "top3" : "";
+        return `<tr class="staff-row" data-staff-unit="${esc(item.handled)}" data-staff-team="${esc(identity(item.team))}" data-staff-person="${esc(identity(item.person))}" title="Bấm để xem chi tiết hồ sơ của ${esc(item.person)}">
+          <td><span class="rank-badge ${badgeCls}">${item.rank}</span></td>
+          <td><strong>${esc(item.person)}</strong></td>
+          <td>${esc(item.handled)}</td>
+          <td>${esc(item.team)}</td>
+          <td><strong class="danger">${int.format(item.count)}</strong></td>
+          <td>${esc(showDelay(item.maxLate))}</td>
+        </tr>`;
+      }).join("")
+    : '<tr><td class="empty" colspan="6">Không có dữ liệu cán bộ trễ hạn phù hợp.</td></tr>';
+
+  for (const tr of $("staffRecords").querySelectorAll(".staff-row")) {
+    tr.onclick = () => {
+      const targetUnit = tr.dataset.staffUnit;
+      state.unit = Array.from($("unit").options).find(opt => key(opt.value) === key(targetUnit))?.value ?? targetUnit;
+      state.team = tr.dataset.staffTeam;
+      state.person = tr.dataset.staffPerson;
+      state.page = 0;
+      resetColFilters();
+      switchView("detail");
+      render();
+    };
+  }
+
+  $("staffPagination").hidden = pages <= 1;
+  $("staffPageCounter").textContent = `Trang ${state.staffPage + 1}/${pages}`;
+  $("staffPrev").disabled = !state.staffPage;
+  $("staffNext").disabled = state.staffPage + 1 >= pages;
+}
+
+function populateSelectFilter(selectEl, defaultLabel, items, currentValue) {
+  const map = new Map();
+  for (const val of items) {
+    const id = identity(val);
+    if (!map.has(id)) map.set(id, val);
+  }
+  const sorted = [...map.entries()].sort((a, b) => a[1].localeCompare(b[1], "vi", {numeric:true}));
+  const validVal = map.has(currentValue) ? currentValue : "";
+  selectEl.replaceChildren(
+    new Option(defaultLabel, ""),
+    ...sorted.map(([id, label]) => new Option(label.length > 72 ? label.slice(0, 69) + "…" : label, id))
+  );
+  selectEl.value = validVal;
+  return validVal;
+}
+
+function renderProcRanking(unitRows, allUnitList) {
+  $("procUnitFilter").replaceChildren(
+    new Option("Tất cả thuế cơ sở", ""),
+    ...allUnitList.map(name => new Option(name, name))
+  );
+  $("procUnitFilter").value = state.unit;
+
+  const teamsMap = new Map();
+  for (const row of unitRows) {
+    const tId = identity(row.team);
+    if (!teamsMap.has(tId)) teamsMap.set(tId, row.team);
+  }
+  const sortedTeams = [...teamsMap.entries()].sort((a, b) => a[1].localeCompare(b[1], "vi", {numeric:true}));
+  if (state.procTeam && !teamsMap.has(state.procTeam)) state.procTeam = "";
+  $("procTeamFilter").replaceChildren(
+    new Option("Tất cả phòng / tổ", ""),
+    ...sortedTeams.map(([id, name]) => new Option(name, id))
+  );
+  $("procTeamFilter").value = state.procTeam;
+
+  const scopedRows = state.procTeam
+    ? unitRows.filter(row => identity(row.team) === state.procTeam)
+    : unitRows;
+
+  const procMap = new Map();
+  for (const row of scopedRows) {
+    const procName = row.procedure || missingProcedure;
+    const pKey = identity(procName);
+    const item = procMap.get(pKey) ?? {
+      key: pKey,
+      name: procName,
+      count: 0,
+      maxLate: null
+    };
+    item.count++;
+    if (row.late !== null && (item.maxLate === null || row.late > item.maxLate)) {
+      item.maxLate = row.late;
+    }
+    procMap.set(pKey, item);
+  }
+
+  const rankedAll = [...procMap.values()]
+    .sort((a, b) =>
+      b.count - a.count ||
+      (b.maxLate ?? -1) - (a.maxLate ?? -1) ||
+      a.name.localeCompare(b.name, "vi", {numeric:true})
+    )
+    .map((item, idx) => ({
+      ...item,
+      rank: idx + 1
+    }));
+
+  const term = key($("procSearch").value);
+  const filteredProcs = term
+    ? rankedAll.filter(item => key(item.name).includes(term))
+    : rankedAll;
+
+  const pages = Math.max(1, Math.ceil(filteredProcs.length / procPageSize));
+  state.procPage = Math.min(state.procPage, pages - 1);
+  const scopeDesc = state.unit ? state.unit : scopeAll;
+  const teamDesc = state.procTeam ? ` · ${teamsMap.get(state.procTeam)}` : "";
+  $("procSummary").textContent = `${int.format(filteredProcs.length)} thủ tục · Tổng ${int.format(scopedRows.length)} hồ sơ trễ hạn (${scopeDesc}${teamDesc})`;
+
+  const slice = filteredProcs.slice(state.procPage * procPageSize, (state.procPage + 1) * procPageSize);
+  $("procRecords").innerHTML = slice.length
+    ? slice.map(item => {
+        const badgeCls = item.rank === 1 ? "top1" : item.rank === 2 ? "top2" : item.rank === 3 ? "top3" : "";
+        return `<tr class="proc-row" data-proc-id="${esc(item.key)}" title="Bấm để xem danh sách hồ sơ của thủ tục này">
+          <td><span class="rank-badge ${badgeCls}">${item.rank}</span></td>
+          <td>${esc(item.name)}</td>
+          <td><strong class="danger">${int.format(item.count)}</strong></td>
+          <td>${esc(showDelay(item.maxLate))}</td>
+        </tr>`;
+      }).join("")
+    : '<tr><td class="empty" colspan="4">Không có dữ liệu thủ tục hành chính trễ hạn phù hợp.</td></tr>';
+
+  for (const tr of $("procRecords").querySelectorAll(".proc-row")) {
+    tr.onclick = () => {
+      const targetTeam = state.procTeam;
+      resetColFilters();
+      state.team = targetTeam;
+      state.person = "";
+      colFilters.procedure = tr.dataset.procId;
+      state.page = 0;
+      switchView("detail");
+      render();
+    };
+  }
+
+  $("procPagination").hidden = pages <= 1;
+  $("procPageCounter").textContent = `Trang ${state.procPage + 1}/${pages}`;
+  $("procPrev").disabled = !state.procPage;
+  $("procNext").disabled = state.procPage + 1 >= pages;
+}
+
 function renderTable(recordRows, scope) {
+  colFilters.procedure = populateSelectFilter($("fProcedure"), "Tất cả TTHC", recordRows.map(r => r.procedure), colFilters.procedure);
+  colFilters.handled = populateSelectFilter($("fHandled"), "Tất cả CQT", recordRows.map(r => r.handled), colFilters.handled);
+  colFilters.team = populateSelectFilter($("fTeam"), "Tất cả phòng/tổ", recordRows.map(r => r.team), colFilters.team);
+  colFilters.person = populateSelectFilter($("fPerson"), "Tất cả công chức", recordRows.map(r => r.person), colFilters.person);
+
   const term = key($("search").value);
-  const rows = term ? recordRows.filter(row => [row.id,row.electronic,row.received,row.handled,row.team,row.person].some(value => key(value).includes(term))) : recordRows;
+  const fId = key(colFilters.id);
+  const fTax = key(colFilters.taxCode);
+  const fDue = key(colFilters.due);
+  const fDone = key(colFilters.done);
+  const dayMs = 86400000;
+
+  const hasActiveFilter = Boolean(
+    term || fId || fTax || colFilters.procedure || colFilters.handled ||
+    colFilters.team || colFilters.person || fDue || fDone || colFilters.late
+  );
+  $("clearColFilters").hidden = !hasActiveFilter;
+
+  const rows = recordRows.filter(row => {
+    if (term && ![row.id, row.electronic, row.taxCode, row.procedure, row.handled, row.team, row.person].some(v => key(v).includes(term))) return false;
+    if (fId && !key(row.id).includes(fId) && !key(row.electronic).includes(fId)) return false;
+    if (fTax && !key(row.taxCode).includes(fTax)) return false;
+    if (colFilters.procedure && identity(row.procedure) !== colFilters.procedure) return false;
+    if (colFilters.handled && identity(row.handled) !== colFilters.handled) return false;
+    if (colFilters.team && identity(row.team) !== colFilters.team) return false;
+    if (colFilters.person && identity(row.person) !== colFilters.person) return false;
+    if (fDue && !key(showDate(row.due)).includes(fDue)) return false;
+    if (fDone && !key(showDate(row.done)).includes(fDone)) return false;
+    if (colFilters.late) {
+      if (colFilters.late === "open") {
+        if (row.done !== null) return false;
+      } else {
+        if (row.late === null) return false;
+        if (colFilters.late === "lt1" && row.late >= dayMs) return false;
+        if (colFilters.late === "1to3" && (row.late < dayMs || row.late >= 3 * dayMs)) return false;
+        if (colFilters.late === "3to7" && (row.late < 3 * dayMs || row.late >= 7 * dayMs)) return false;
+        if (colFilters.late === "gt7" && row.late < 7 * dayMs) return false;
+      }
+    }
+    return true;
+  });
+
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   state.page = Math.min(state.page, pages - 1);
-  $("recordCount").textContent = `${int.format(rows.length)} hồ sơ${scope ? ` · ${scope}` : ""}`;
-  $("records").innerHTML = rows.length ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize).map(row => `<tr><td>${esc(row.id)}</td><td>${esc(row.received)}</td><td>${esc(row.handled)}</td><td>${esc(row.team)}</td><td>${esc(row.person)}</td><td>${showDate(row.due)}</td><td>${showDate(row.done)}</td><td class="danger">${esc(showDelay(row.late))}</td></tr>`).join("") : '<tr><td class="empty" colspan="8">Không có hồ sơ phù hợp.</td></tr>';
+  const filteredNote = rows.length !== recordRows.length ? ` (lọc từ ${int.format(recordRows.length)})` : "";
+  $("recordCount").textContent = `${int.format(rows.length)} hồ sơ${filteredNote}${scope ? ` · ${scope}` : ""}`;
+  $("records").innerHTML = rows.length ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize).map(row => {
+    const procText = row.procedure || missingProcedure;
+    return `<tr><td>${esc(row.id)}</td><td>${esc(row.taxCode || "—")}</td><td class="proc-cell">${esc(procText)}</td><td class="unit-cell">${esc(row.handled)}</td><td class="team-cell">${esc(row.team)}</td><td class="person-cell">${esc(row.person)}</td><td>${showDate(row.due)}</td><td>${showDate(row.done)}</td><td class="danger">${esc(showDelay(row.late))}</td></tr>`;
+  }).join("") : '<tr><td class="empty" colspan="9">Không có hồ sơ phù hợp với điều kiện lọc.</td></tr>';
   $("pagination").hidden = pages <= 1;
   $("pageCounter").textContent = `Trang ${state.page + 1}/${pages}`;
   $("prev").disabled = !state.page;
@@ -655,7 +1157,6 @@ async function getMeta() {
     if (apiUrl) meta.apiUrl = apiUrl;
     if (handle) meta.handle = handle;
   } catch {}
-  // Luôn ưu tiên DEFAULT_DRIVE_API_URL nếu người dùng chưa lưu URL tùy chỉnh khác
   if (!meta.apiUrl && DEFAULT_DRIVE_API_URL) meta.apiUrl = DEFAULT_DRIVE_API_URL;
   return meta;
 }
@@ -749,6 +1250,7 @@ function renderSavedReportsList() {
   }).join("");
   for (const btn of $("savedList").querySelectorAll("[data-del-key]")) {
     btn.onclick = async () => {
+      if (!state.isAdmin) return openLoginDialog();
       const targetKey = btn.dataset.delKey;
       await deleteLocalReport(targetKey);
       state.localReports = await getAllLocalReports();
@@ -800,6 +1302,10 @@ async function scanHandle(handle) {
 }
 
 async function loadFiles(files, sourceLabel, pickLatest) {
+  if (!state.isAdmin) {
+    openLoginDialog();
+    return;
+  }
   const parsedBatch = new Map();
   const failures = [];
   const now = Date.now() + timeOffset;
@@ -851,6 +1357,7 @@ async function loadFiles(files, sourceLabel, pickLatest) {
       state.unit = "";
       clearDrill();
       $("search").value = "";
+      $("staffSearch").value = ""; $("procSearch").value = "";
     }
   } else {
     state.sources = sampleFiles();
@@ -866,6 +1373,10 @@ async function loadFiles(files, sourceLabel, pickLatest) {
 
 async function useHandle(handle, {remember = false, pickLatest = false, requestPermission = false} = {}) {
   if (loading) return;
+  if (!state.isAdmin) {
+    openLoginDialog();
+    return;
+  }
   busy(true);
   try {
     const permission = requestPermission ? await handle.requestPermission({mode:"read"}) : await handle.queryPermission({mode:"read"});
@@ -891,6 +1402,10 @@ async function useHandle(handle, {remember = false, pickLatest = false, requestP
 }
 
 function openSettings() {
+  if (!state.isAdmin) {
+    openLoginDialog();
+    return;
+  }
   reflectFolder();
   const dlg = $("settings");
   if (!dlg.open) {
@@ -929,8 +1444,37 @@ function bindEvents() {
     element.innerHTML = icon(element.dataset.icon);
   }
 
+  const handleAuthToggle = () => {
+    if (state.isAdmin) {
+      setAdminSession(false);
+    } else {
+      openLoginDialog();
+    }
+  };
+  $("loginTop").onclick = handleAuthToggle;
+  $("loginNav").onclick = handleAuthToggle;
+  $("logoutBtn").onclick = () => setAdminSession(false);
+  $("loginCancelBtn").onclick = () => $("loginDialog").close();
+
+  $("loginForm").onsubmit = event => {
+    event.preventDefault();
+    const u = tidy($("loginUser").value);
+    const p = $("loginPass").value;
+    if (u === ADMIN_USER && p === ADMIN_PASS) {
+      setAdminSession(true);
+      $("loginDialog").close();
+      openSettings();
+    } else {
+      $("loginError").textContent = "Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại.";
+      $("loginError").hidden = false;
+      $("loginPass").focus();
+      $("loginPass").select();
+    }
+  };
+
   $("saveApiBtn").onclick = async () => {
     if (loading) return;
+    if (!state.isAdmin) return openLoginDialog();
     const url = tidy($("apiUrlInput").value);
     state.apiUrl = url;
     await saveMeta({apiUrl: url});
@@ -958,6 +1502,7 @@ function bindEvents() {
   };
 
   $("folderButton").onclick = async () => {
+    if (!state.isAdmin) return openLoginDialog();
     if (typeof window.showDirectoryPicker !== "function") {
       $("folderInput").click();
       return;
@@ -971,7 +1516,10 @@ function bindEvents() {
     }
   };
 
-  $("filesButton").onclick = () => $("filesInput").click();
+  $("filesButton").onclick = () => {
+    if (!state.isAdmin) return openLoginDialog();
+    $("filesInput").click();
+  };
 
   $("filesInput").onchange = async event => {
     const files = Array.from(event.target.files);
@@ -1010,12 +1558,17 @@ function bindEvents() {
       }
       return;
     }
+    if (!state.isAdmin) {
+      openLoginDialog();
+      return;
+    }
     if (state.handle) return useHandle(state.handle, {requestPermission:true, pickLatest:false});
     openSettings();
   };
 
   $("demo").onclick = () => {
     if (loading) return;
+    if (!state.isAdmin) return openLoginDialog();
     const combined = mergeDriveAndLocal(state.driveReports, state.localReports);
     if (state.demo && combined.length) {
       const latest = combined[0];
@@ -1026,6 +1579,7 @@ function bindEvents() {
       $("kind").value = "T";
     }
     $("search").value = "";
+    $("staffSearch").value = ""; $("procSearch").value = "";
     clearDrill();
     $("settingsStatus").textContent = "";
     reflectFolder();
@@ -1034,12 +1588,14 @@ function bindEvents() {
   };
 
   $("clearAllBtn").onclick = () => {
+    if (!state.isAdmin) return openLoginDialog();
     $("confirmClearBar").hidden = false;
   };
   $("confirmClearNo").onclick = () => {
     $("confirmClearBar").hidden = true;
   };
   $("confirmClearYes").onclick = async () => {
+    if (!state.isAdmin) return openLoginDialog();
     await clearAllLocalReports();
     state.localReports = [];
     state.folder = null;
@@ -1055,6 +1611,7 @@ function bindEvents() {
       $("kind").value = "T";
     }
     $("search").value = "";
+    $("staffSearch").value = ""; $("procSearch").value = "";
     clearDrill();
     $("settingsStatus").textContent = "Đã xóa dữ liệu nạp thủ công trên trình duyệt.";
     reflectFolder();
@@ -1074,14 +1631,44 @@ function bindEvents() {
   $("search").oninput = () => { state.page = 0; render(); };
   $("prev").onclick = () => { state.page--; render(); };
   $("next").onclick = () => { state.page++; render(); };
+
+  $("fId").oninput = e => { colFilters.id = e.target.value; state.page = 0; render(); };
+  $("fTaxCode").oninput = e => { colFilters.taxCode = e.target.value; state.page = 0; render(); };
+  $("fProcedure").onchange = e => { colFilters.procedure = e.target.value; state.page = 0; render(); };
+  $("fHandled").onchange = e => { colFilters.handled = e.target.value; state.page = 0; render(); };
+  $("fTeam").onchange = e => { colFilters.team = e.target.value; state.page = 0; render(); };
+  $("fPerson").onchange = e => { colFilters.person = e.target.value; state.page = 0; render(); };
+  $("fDue").oninput = e => { colFilters.due = e.target.value; state.page = 0; render(); };
+  $("fDone").oninput = e => { colFilters.done = e.target.value; state.page = 0; render(); };
+  $("fLate").onchange = e => { colFilters.late = e.target.value; state.page = 0; render(); };
+  $("clearColFilters").onclick = () => { $("search").value = ""; resetColFilters(); state.page = 0; render(); };
+
+  $("staffUnitFilter").onchange = event => { state.unit = event.target.value; clearDrill(); render(); };
+  $("staffTeamFilter").onchange = event => { state.staffTeam = event.target.value; state.staffPage = 0; render(); };
+  $("staffSearch").oninput = () => { state.staffPage = 0; render(); };
+  $("staffPrev").onclick = () => { state.staffPage--; render(); };
+  $("staffNext").onclick = () => { state.staffPage++; render(); };
+
+  $("procUnitFilter").onchange = event => { state.unit = event.target.value; clearDrill(); render(); };
+  $("procTeamFilter").onchange = event => { state.procTeam = event.target.value; state.procPage = 0; render(); };
+  $("procSearch").oninput = () => { state.procPage = 0; render(); };
+  $("procPrev").onclick = () => { state.procPage--; render(); };
+  $("procNext").onclick = () => { state.procPage++; render(); };
+
   $("settingsTop").onclick = openSettings;
   $("settingsNav").onclick = openSettings;
   $("overviewNav").onclick = () => switchView("overview");
   $("detailsNav").onclick = () => switchView("detail");
+  $("staffNav").onclick = () => switchView("staff");
+  $("procNav").onclick = () => switchView("proc");
 }
 
 async function initApp() {
+  try {
+    state.isAdmin = sessionStorage.getItem(SESSION_ADMIN_KEY) === "1";
+  } catch {}
   bindEvents();
+  updateAuthUI();
   switchView("overview");
   render();
 
@@ -1112,7 +1699,7 @@ async function initApp() {
       state.period = latest.period;
       reflectFolder();
       render();
-    } else if (meta.handle && !loading) {
+    } else if (state.isAdmin && meta.handle && !loading) {
       reflectFolder();
       if (await meta.handle.queryPermission({mode:"read"}) === "granted") {
         await useHandle(meta.handle, {pickLatest:true});
@@ -1120,7 +1707,7 @@ async function initApp() {
         $("sourceText").textContent = `Bấm Làm mới dữ liệu để kết nối lại thư mục ${meta.handle.name}.`;
       }
     } else if (!state.apiUrl) {
-      $("sourceText").textContent = "Chưa kết nối Google Drive. Bấm Cài đặt để dán URL Web App hoặc chọn file Excel.";
+      $("sourceText").textContent = "Chưa kết nối Google Drive. Đăng nhập Admin để cấu hình nguồn dữ liệu.";
     }
   } catch (err) {
     console.warn("Khởi tạo nguồn dữ liệu:", err);
