@@ -955,7 +955,7 @@ function render() {
 
   const stats = [
     ["Hồ sơ quá hạn", int.format(filtered.length), "Trong phạm vi đang xem", "files"],
-    ["Tỉ lệ cao nhất", highest ? pct.format(highest.share) : "—", highest?.name ?? "Chưa có hồ sơ", "rank", highest?.alert]
+    ["Tỉ lệ trễ hạn cao nhất", highest ? pct.format(highest.share) : "—", highest?.name ?? "Chưa có hồ sơ", "rank", highest?.alert]
   ];
   $("cards").innerHTML = stats.map(([title, value, sub, symbol, alert]) => `<article class="panel card"><div class="card-head"><span>${title}</span><span class="card-icon ${alert ? "alert" : ""}">${icon(symbol)}</span></div><strong class="value ${alert ? "danger" : ""}">${value}</strong><small>${esc(sub)}</small></article>`).join("");
   $("chartTitle").textContent = `Hồ sơ quá hạn theo ${label}`;
